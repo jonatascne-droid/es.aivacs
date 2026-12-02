@@ -16,7 +16,7 @@ import wave
 
 import numpy as np
 
-P = sys.argv[1]
+P = os.path.abspath(sys.argv[1])   # caminho relativo quebrava a transcrição (que roda com cwd=P)
 reuse = '--reuse' in sys.argv
 model = os.environ.get('TTS_MODEL', 'gemini-2.5-flash-preview-tts')
 req = json.load(open(os.path.join(P, 'audio_request.json'), encoding='utf-8'))
