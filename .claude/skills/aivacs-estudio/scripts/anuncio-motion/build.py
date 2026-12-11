@@ -3,12 +3,13 @@ import json, subprocess, sys, os, concurrent.futures as cf
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 cfg = json.load(open('spots.json')); fine = cfg.pop('_fine'); brand = cfg.pop('_brand', {})
 ids = sys.argv[1:] or list(cfg)
+MODEL = os.environ.get('TTS_MODEL','gemini-2.5-flash-preview-tts')
 PRE = 'Lee en español de España, con voz enérgica, cercana y con ritmo de anuncio de radio: '
 def tts(job):
     sid, i, text = job
     out = f'tts/{sid}-{i}.wav'
     if not os.path.exists(out):
-        subprocess.run(['python3', 'tts.py', 'gemini-3.8-flash-tts', 'Puck', PRE + text, out], check=True, capture_output=True)
+        subprocess.run(['python3', 'tts.py', MODEL, 'Puck', PRE + text, out], check=True, capture_output=True)
     return out
 jobs = [(sid, i, s['say']) for sid in ids for i, s in enumerate(cfg[sid]['scenes'])]
 with cf.ThreadPoolExecutor(2) as ex: list(ex.map(tts, jobs))
