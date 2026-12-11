@@ -29,6 +29,7 @@ description: Grupo "skills de vídeos" da AIVACS - reúne motion, edição, narr
 | Assistir a um vídeo de referência (Instagram, YouTube, TikTok) | `watch`, `insta` | |
 | Animação curta para apoiar um Reel: gráfico de número, rota no mapa, peça desmontada, linhas minimalistas | `graph`, `map-route`, `breakdown`, `minimalistic-graphics`, `dan-koe` | renderizam em segundos a 2 min; textos em espanhol por padrão |
 | Explicativo animado sem gravação ("e se…?", bonecos de palito, 3D cartoon, espaço, voxel, low-poly) | `zach-d-films`, `stick-figure`, `kurzgesagt`, `minecraft`, `low-poly` | voz em espanhol: narração do `aivacs-estudio` + `.claude/kit/palavras_es.py` |
+| Narração com voz clonada (Jhony ou cliente) ou quando a cota da voz do Google acabar | `voz-clonada` (Chatterbox, grátis, na sessão) | depois `aivacs-estudio/scripts/tts_align.py <projeto> --reuse` |
 | Efeitos sonoros | `sfx-kit` (320 efeitos CC0, com ponto de sincronia) | `sfx-kit/scripts/openverse.py` para sons reais; `earshot` para escolher e conferir |
 | Conferir o áudio do vídeo antes de entregar (sincronia, volume, mixagem) | `earshot` (`earshot critique video.mp4`) | |
 | Ideias do que postar a partir do que bomba no nicho | `radar-de-nicho` | `watch`, `insta` |
@@ -43,6 +44,7 @@ description: Grupo "skills de vídeos" da AIVACS - reúne motion, edição, narr
 | HyperFrames CLI (`npx hyperframes`) | montar, conferir, renderizar, transcrever | baixa sozinho pelo npx |
 | ffmpeg, Playwright/Chromium | cortes, compressão, capas | o hook de início instala o ffmpeg; o Chromium já vem na nuvem |
 | Kit das skills de animação (`.claude/kit/`) | three.js, GSAP e o Playwright da sessão para `graph`, `map-route` e as demais | `bash .claude/kit/setup.sh` (um minuto) |
+| Chatterbox (`voz-clonada`) | narração com voz clonada, sem cota | `bash .claude/skills/voz-clonada/scripts/instalar.sh` (~1 min + 2 GB de modelo); amostras de voz no repositório privado, `aivacs/vozes/` |
 | earshot | ouvir e conferir áudio | instalação de 1 linha em `earshot/SKILL.md` (~1 min + 1,1 GB de modelos) |
 | Credencial "Gemini" do ambiente | narração (`tts_align.py`), imagens, `/watch` | configurar em Ambiente → Credenciais (site `generativelanguage.googleapis.com`, cabeçalho `x-goog-api-key`) |
 | Login da HeyGen | música do catálogo (cota gratuita) | `npx hyperframes auth login --device` no começo da sessão; mande o link ao Jhony aprovar |

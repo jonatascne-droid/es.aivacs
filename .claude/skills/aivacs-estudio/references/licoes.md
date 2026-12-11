@@ -41,3 +41,4 @@
 - Nada que precise sobreviver fica no scratchpad ou em `~/.claude`: vai para `.claude/skills/` no repositório e entra no `main` por PR.
 - Login da HeyGen (`npx hyperframes auth login --device`) vale só para a sessão: faça no começo de cada trabalho com música (o Jhony aprova pelo link). Chave de API da HeyGen não compensa: as chamadas com chave saem do saldo pré-pago da API, enquanto o login usa a cota gratuita do HyperFrames.
 - Fotos do Jhony: repositório privado `Mi-auto-trading`, pasta `aivacs/fotos/`.
+- A cota grátis do Gemini TTS acaba rápido (uns 10 pedidos por dia por modelo). Quando acabar, ou para narrar com a voz do Jhony, use a skill `voz-clonada` (Chatterbox na própria sessão) com `--projeto` e depois `tts_align.py <projeto> --reuse`: o resto do Reel não muda.
