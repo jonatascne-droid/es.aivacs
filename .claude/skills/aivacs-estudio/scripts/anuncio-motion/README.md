@@ -25,3 +25,7 @@ node rstatics.js $PWD       # estáticos: cada <section id> de statics.html vira
 - Duração da cena = fala + 0,55 s (mínimo 1,9 s; a final ganha +0,9 s).
 - Música: `music/synth.py <segundos> <saída.wav>` (112 BPM, sem amostras de terceiros, sem crédito). O `mix.sh` abaixa a música quando há voz e normaliza em −14 LUFS.
 - Neve com semente fixa: cada render sai idêntico.
+
+## Lição (dez/2026)
+
+- O `gemini-3.8-flash-tts` às vezes **lê em voz alta a instrução** ("Lee en español…") antes do texto: a fala de "Para un segundo" saiu com 6,6 s. O padrão agora é `gemini-2.5-flash-preview-tts` (variável `TTS_MODEL`). Confira a duração de cada `tts/*.wav`: uma frase curta com mais de 4 s é sinal do problema.
