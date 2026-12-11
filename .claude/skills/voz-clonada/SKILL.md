@@ -42,6 +42,8 @@ Depois do `tts_align.py --reuse` o Reel segue igual ao da voz do Gemini (faixa p
 - **Velocidade (testado em 11/12/2026, 4 núcleos):** ~23 s para carregar o modelo e uns 5 s de processamento por segundo de áudio. Um Reel de 35 s leva uns 3 minutos.
 - **Ajustes:** `--expressao` 0.3 (calmo) a 0.8 (animado), padrão 0.5. `--cfg` mais baixo (0.3) deixa a fala mais pausada e passa menos o sotaque da amostra; use 0 se a amostra estiver em outro idioma. `--pausa` controla o silêncio entre falas (0.45 s).
 - **Sem amostra**, usa a voz padrão do modelo: serve para teste, não soa como espanhol nativo.
+- **Outro idioma:** a amostra pode estar em português e a narração em inglês ou espanhol (`--idioma en|es`, `--cfg 0`); fica o timbre, com um leve sotaque. Testado com a voz do Jhony em 11/12/2026.
+- **Pronúncia:** escreva a marca como se fala em cada idioma. AIVACS: `Eye-vacs` em inglês, `Aivacs` em espanhol (soa "ai-bacs", natural lá). Siglas como SaaS e anglicismos como "reels" podem sair com leitura espanhola ("sahas", "rils"); troque por palavras comuns se incomodar.
 
 ## 4. Conferir antes de entregar
 
