@@ -19,7 +19,7 @@ description: "Grupo 'skills de ADS' da AIVACS: Meta Ads e Google Ads, plano, pú
 | Primeira campanha de cliente de serviço local (instalador, reforma, clínica) no Meta | [references/meta-servicos-locais.md](references/meta-servicos-locais.md) | `ads` (meta-decision-system), `ad-creative` |
 | Palavras-chave e previsão (Google) | conector Google Ads (`google_ads_generate_keyword_ideas`, `..._historical_metrics`, `..._forecast_metrics`) | `ads` |
 | Textos e variações de anúncio (RSA, Meta) | `ad-creative` | `copywriting`, `marketing-psychology` |
-| Criativo em vídeo ou imagem | grupo `grupo-videos`, `aivacs-estudio` | `image`, `canvas-design` |
+| Criativo em vídeo ou imagem | [references/criativos-3-temas.md](references/criativos-3-temas.md), `aivacs-estudio` (`scripts/anuncio-motion/`) | grupo `grupo-videos`, `image`, `canvas-design` |
 | Referências de concorrentes | conector Meta Ads (`ads_library_search`), roteiro "Espiar concorrentes" abaixo | `competitor-profiling`, `competitors`, `seo-local` |
 | Oferta e proposta | `offers`, `pricing` | `lead-magnets` |
 | Landing page que converte | `cro`, `signup`, `popups` | grupo `grupo-site` |
