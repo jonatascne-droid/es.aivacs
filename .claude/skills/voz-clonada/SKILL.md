@@ -22,7 +22,7 @@ O modelo (~2 GB) baixa do Hugging Face no primeiro uso.
 ## 2. A amostra de voz
 
 - **10 a 20 s** de fala natural e contínua, sem música nem barulho, de preferência no idioma da narração. Um áudio de WhatsApp serve (o script converte qualquer formato e usa só os primeiros 20 s).
-- **Onde guardar:** a voz é dado pessoal e este repositório é público. Amostras do Jhony e de clientes ficam no repositório privado `jonatascne-droid/Mi-auto-trading`, pasta `aivacs/vozes/` (ex.: `aivacs/vozes/jhony.ogg`), como as fotos. Nunca em `es.aivacs`.
+- **Onde guardar:** a voz é dado pessoal e este repositório é público. Amostras do Jhony e de clientes ficam no repositório privado `jonatascne-droid/Mi-auto-trading`, pasta `aivacs/vozes/`, como as fotos. Nunca em `es.aivacs`. A do Jhony é `aivacs/vozes/jhony-pt.m4a` (29 s, português); o `README.md` da pasta lista as amostras e as autorizações.
 - **Voz de cliente:** só com autorização por escrito dele para clonar e usar a voz.
 
 ## 3. Narrar
