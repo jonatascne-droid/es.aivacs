@@ -23,7 +23,7 @@ node rstatics.js $PWD       # estáticos: cada <section id> de statics.html vira
 
 - O Gemini TTS limita a uns 10 pedidos/min: `tts.py` tenta de novo sozinho (429/500/503) e o `build.py` usa só 2 em paralelo. Conte ~1 min por fala.
 - Duração da cena = fala + 0,55 s (mínimo 1,9 s; a final ganha +0,9 s).
-- Música: `music/synth.py <segundos> <saída.wav>` (112 BPM, sem amostras de terceiros, sem crédito). O `mix.sh` abaixa a música quando há voz e normaliza em −14 LUFS.
+- Música: `node buscar_musica.mjs <pasta>` busca 4 faixas por tema no catálogo da HeyGen (precisa de `npx hyperframes auth login --device`; edite as buscas no topo) e `./mix.sh <spot> <faixa.mp3>` mistura. Sem faixa, o `mix.sh` usa `music/synth.py` (112 BPM, original, sem crédito). Use uma faixa diferente por vídeo e confira nos termos da HeyGen se o uso em anúncios pagos está coberto. O `mix.sh` abaixa a música quando há voz e normaliza em −14 LUFS.
 - Neve com semente fixa: cada render sai idêntico.
 
 ## Lição (dez/2026)
