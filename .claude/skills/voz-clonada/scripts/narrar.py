@@ -48,6 +48,14 @@ if args.projeto:
 else:
     texto = args.texto if args.texto else open(args.arquivo, encoding='utf-8').read()
     falas = [l.strip() for l in (texto.splitlines() if args.arquivo else re.split(r'(?<=[.!?…])\s+', texto)) if l.strip()]
+    # Frase de 1 a 3 palavras sozinha sai instável (testado: "Todo." virou ruído); junta com a anterior.
+    juntas = []
+    for f in falas:
+        if juntas and len(f.split()) <= 3 and not args.arquivo:
+            juntas[-1] = juntas[-1].rstrip('.') + ', ' + f[0].lower() + f[1:]
+        else:
+            juntas.append(f)
+    falas = juntas
     saida = args.saida or 'narracion.wav'
 if not falas:
     sys.exit('nenhuma fala para narrar')
