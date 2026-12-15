@@ -20,6 +20,7 @@ description: "Grupo 'skills de estratégia' da AIVACS: plano de marketing, posic
 | Lançamento | `launch` | `public-relations`, `events` |
 | E-mail e sequências | `emails` | `marketing:email-sequence`, `sms` |
 | Prospecção e cold e-mail | `prospecting`, `cold-email` | `sales-enablement` |
+| Presença e prospecção B2B no LinkedIn | `linkedin` | `prospecting` |
 | Indicação, parcerias, comunidade | `referrals`, `co-marketing`, `community-marketing` | |
 | Retenção e cancelamento | `churn-prevention`, `onboarding` | `paywalls` |
 | Processo comercial e CRM | `revops` | |
