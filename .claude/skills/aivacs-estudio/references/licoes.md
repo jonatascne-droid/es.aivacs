@@ -5,6 +5,7 @@
 - Use `gemini-2.5-flash-preview-tts` com a voz Charon: pronuncia "AIVACS" certo. O modelo 3.x soletrou "A-I-V-A-C-S"; escrever "Aibacs" virou "iBox". O Jhony corrigiu os dois casos.
 - Um pedido com o roteiro inteiro soa mais natural do que uma fala por pedido, e gasta menos da cota (uns 10 pedidos por dia por modelo; em 429 o script espera e tenta de novo).
 - A chave do Gemini é injetada pelo proxy do ambiente (cabeçalho `x-goog-api-key`); o script manda `dummy` de propósito.
+- `tts_align.py` com caminho relativo dava «no whisper words»: a transcrição roda com `cwd` no projeto e não achava o áudio. Corrigido (o script usa o caminho absoluto). A primeira transcrição da sessão baixa o modelo `small` (~490 MB).
 - O corte entre falas usa as pausas guiadas pela transcrição; dois-pontos dentro da frase criam pausas falsas, por isso não basta pegar as N maiores pausas.
 
 ## HyperFrames
@@ -17,6 +18,9 @@
 - Efeitos sonoros revezam as faixas 21, 22 e 24; voz na 20, música na 23 (faixas repetidas sobrepostas dão erro).
 - Avisos esperados: `composition_file_too_large` e `container_overflow` de elementos saindo da tela.
 - Ao atualizar as skills do HyperFrames, rode `npx hyperframes check` num projeto antigo antes de produzir.
+
+- Vídeo de cliente com outra marca: reaproveite o `vkit.Kit` (tempos, voz, efeitos) numa subclasse que troca só a identidade (fontes, cores, fundo, legendas). O kit de cada cliente fica no repositório privado dos clientes.
+- Não anime `#root` de dentro de uma cena: todas as composições têm um `#root`; use um wrapper com id próprio.
 
 ## Revisão
 
