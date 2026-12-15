@@ -56,6 +56,8 @@ if grupo in ('videos', 'tudo'):
     kit = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'kit')
     opt(os.path.exists(os.path.join(kit, 'node_modules', 'three')) and os.path.exists(os.path.join(kit, 'vendor', 'gsap.min.js')),
         'kit das skills de animação (/graph, /map-route...)', 'bash .claude/kit/setup.sh')
+    opt(os.path.exists(os.path.expanduser('~/.cache/voz-clonada/venv/bin/python')), 'voz-clonada (narração com voz clonada, sem cota)',
+        'bash .claude/skills/voz-clonada/scripts/instalar.sh')
     opt(shutil.which('earshot') is not None, 'earshot (ouvir e conferir o áudio)',
         'veja a linha de instalação em .claude/skills/earshot/SKILL.md')
 if grupo in ('videos', 'instagram', 'tudo'):

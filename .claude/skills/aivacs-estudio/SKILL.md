@@ -18,6 +18,7 @@ Leia antes de começar:
 |---|---|
 | `scripts/tts_align.py` | Narração: um pedido ao Gemini TTS com o roteiro inteiro, cortado em uma faixa por fala, com o tempo de cada palavra (`voice_meta.json`). |
 | `scripts/vkit.py` | Base dos Reels: cenas, legendas palavra por palavra, fundo vivo, efeitos sonoros, música e tela final (logo, foto, WhatsApp). |
+| `scripts/anuncio-motion/` | Spots de anúncio 9:16 (15–30 s) para Meta Ads: cenas em HTML (gancho, preço com contador, lista, diagrama, CTA), voz por cena, música original e estáticos. Veja o README da pasta. |
 | `scripts/mogcheck.py` | Revisão do vídeo pronto: quadro vazio, final parado, tela final longa, trechos sem nada novo e uma folha de contato. |
 | `scripts/transcribe.py` | Transcrição palavra por palavra com Whisper local (sem chave). Também alimenta `cut-silences` e `cut-mistakes`. |
 | `scripts/capas.py` + `scripts/lib.py` + `scripts/style.css` | Capas 1080×1920 e carrosséis 1080×1350 em HTML, com ícones Lucide e Simple Icons em `scripts/icons/`. |

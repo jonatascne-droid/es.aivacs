@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Source Serif 4';font-weight:200 900;src:url(a/sourceserif4-latin.woff2) format('woff2-variations')}
+@font-face{font-family:'Roboto Flex';font-weight:100 1000;src:url(a/robotoflex-latin.woff2) format('woff2-variations')}
+:root{--navy:#05173d;--navy2:#0c2c66;--or:#ff9400;--ice:#cfe0f5;--wa:#25d366;--ok:#0a8a46;--red:#ff5a4f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Roboto Flex',sans-serif;color:#fff;background:radial-gradient(110% 60% at 50% 105%,var(--navy2) 0%,var(--navy) 70%)}
+.up{font-family:'Source Serif 4',serif;text-transform:uppercase;font-weight:750;line-height:.98;letter-spacing:-.01em}
+#snow{position:absolute;inset:0}
+#snow i{position:absolute;border-radius:50%;background:#fff}
+#top{position:absolute;top:110px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+#top img{height:52px}
+.chip{padding:12px 26px;border-radius:999px;background:var(--or);color:var(--navy);font-weight:850;font-size:30px}
+#sc{position:absolute;left:60px;right:60px;top:220px;height:1340px}
+#fine{position:absolute;left:90px;right:90px;bottom:300px;font-size:24px;line-height:1.35;text-align:center;color:rgb(255 255 255/.66);z-index:5}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:44px}
+.hook{font-size:164px}
+.hook span{display:inline-block}
+.hook .o,.t .o{color:var(--or)}
+.t{font-size:118px}
+.sub{font-size:52px;font-weight:600;line-height:1.3;color:var(--ice);max-width:940px}
+.sub b{color:#fff}
+.cards{display:flex;gap:26px;justify-content:center;align-items:flex-end}
+.card{background:#fff;border-radius:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px rgb(0 0 0/.35)}
+.card img{max-width:82%;max-height:86%}
+.pre{font-size:60px;font-weight:700;color:var(--ice)}
+.price{font-family:'Source Serif 4',serif;font-weight:750;font-size:240px;line-height:1;color:var(--or);white-space:nowrap;font-variant-numeric:tabular-nums}
+.price small{font-size:.48em}
+.pills{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:20px 36px 20px 20px;border-radius:999px;background:rgb(255 255 255/.1);border:2px solid rgb(255 255 255/.22);font-size:44px;font-weight:800}
+.pill i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ok);font-style:normal;font-size:28px}
+.list{display:grid;gap:22px;width:100%}
+.li{display:flex;align-items:center;gap:28px;background:rgb(255 255 255/.08);border:2px solid rgb(255 255 255/.16);border-radius:30px;padding:34px 36px;text-align:left;font-size:54px;font-weight:750}
+.li i{flex:none;display:grid;place-items:center;width:80px;height:80px;border-radius:50%;font-style:normal;font-size:40px;background:var(--or);color:var(--navy);font-weight:900}
+.li.ok i{background:var(--ok);color:#fff}
+.vs{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;width:100%}
+.vc{background:#fff;color:var(--navy);border-radius:34px;padding:40px 20px;box-shadow:0 30px 60px rgb(0 0 0/.35)}
+.vc .lab{font-size:44px;font-weight:850;letter-spacing:.02em}
+.vc .lab.or{color:#c46d00}
+.vc .pr{font-family:'Source Serif 4',serif;font-weight:750;font-size:104px;line-height:1;margin-top:18px;white-space:nowrap}
+.vc .pr small{font-size:.5em}
+.eq{font-family:'Source Serif 4',serif;font-size:150px;font-weight:750;color:var(--or)}
+.badge{background:var(--or);color:var(--navy);border-radius:44px;padding:60px 64px;font-size:124px;box-shadow:0 30px 60px rgb(0 0 0/.3)}
+.rows{display:grid;gap:20px;width:100%}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;color:var(--navy);border-radius:28px;padding:22px 32px;box-shadow:0 20px 40px rgb(0 0 0/.25)}
+.row img{height:150px;width:110px;object-fit:contain}
+.row .nm{flex:1;text-align:left;font-size:44px;font-weight:800;line-height:1.1}
+.row .nm small{display:block;font-size:26px;color:#5a6684;font-weight:700}
+.row .pr{font-family:'Source Serif 4',serif;font-weight:750;font-size:62px;white-space:nowrap;background:var(--or);padding:8px 18px;border-radius:18px}
+.row .pr small{font-size:.55em}
+.stat{font-family:'Source Serif 4',serif;font-weight:750;font-size:300px;line-height:.9;color:var(--or)}
+.wa{display:inline-flex;align-items:center;gap:24px;background:var(--wa);color:var(--navy);padding:36px 58px;border-radius:999px;font-weight:900;font-size:56px;white-space:nowrap;box-shadow:0 30px 60px rgb(0 0 0/.35)}
+.wa svg{width:70px;height:70px}
+.url{font-size:40px;font-weight:800;color:var(--ice)}
+.ppl{position:relative;display:flex;flex-direction:column;align-items:center}.ppl img{height:500px;display:block;-webkit-mask-image:linear-gradient(#000 80%,transparent)}.ppl span{margin-top:-30px;background:var(--navy);border:2px solid rgb(255 255 255/.25);padding:10px 26px;border-radius:999px;font-weight:850;font-size:30px;position:relative}
+svg text{font-family:'Roboto Flex',sans-serif;font-weight:800}
+</style></head>
+<body><div id="stage"><div id="snow"></div>
+<div id="top"><img src="a/logo-blanco.svg" alt=""><span class="chip" id="chip">❄ Campaña de invierno</span></div>
+<div id="sc"></div><div id="fine"></div></div>
+<script>
+{
+const $=(q,el=document)=>el.querySelector(q), $$=(q,el=document)=>[...el.querySelectorAll(q)];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=(x)=>1-Math.pow(1-clamp(x),3);
+const prog=(t,a,d)=>ease((t-a)/d);
+const WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.3 8.3 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.2-1.4-2-1-1 .8c-1-.4-2.1-1.5-2.5-2.5l.8-1-1-2z" fill="currentColor" stroke-width="1"/></svg>';
+const money=(n)=>{const [e,d]=n.toFixed(2).split('.');return `${(+e).toLocaleString('de-DE')}<small>,${d} €</small>`};
+let S=[],B={},cur=-1,flakes=[];
+// Nieve: semilla fija para que cada fotograma sea igual en cada render
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+for(let i=0;i<46;i++)flakes.push({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*5,v:30+rnd()*60,w:rnd()*6,o:.25+rnd()*.5});
+$('#snow').innerHTML=flakes.map(()=>'<i></i>').join('');
+const fl=$$('#snow i');
+const house=(p)=>{const g=clamp(p*1.6);const win=`rgb(255 ${170+60*g|0} ${60*g|0}/${.25+.75*g})`;return `<svg viewBox="0 0 900 760" width="900" height="760">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#ffb347" stop-opacity="${.75*g}"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="450" cy="430" rx="420" ry="300" fill="url(#gl)"/>
+<rect x="0" y="650" width="900" height="110" rx="20" fill="#e9f1fb"/>
+<polygon points="150,360 450,130 750,360" fill="#b84a2e"/><polygon points="150,360 450,130 470,145 190,360" fill="#d8644a"/>
+<path d="M140 362 Q450 110 760 362" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/>
+<rect x="600" y="170" width="70" height="140" fill="#7a3b26"/><rect x="590" y="160" width="90" height="26" rx="8" fill="#fff"/>
+${[0,1,2].map(k=>`<circle cx="${640+k*14}" cy="${130-k*48-(p*60%48)}" r="${18+k*8}" fill="#fff" opacity="${.5-k*.13}"/>`).join('')}
+<rect x="200" y="350" width="500" height="310" fill="#f3e3c9"/><rect x="200" y="350" width="500" height="26" fill="#e2cda9"/>
+<rect x="250" y="420" width="130" height="120" rx="10" fill="${win}" stroke="#6b4a2a" stroke-width="10"/><line x1="315" y1="420" x2="315" y2="540" stroke="#6b4a2a" stroke-width="8"/>
+<rect x="520" y="420" width="130" height="120" rx="10" fill="${win}" stroke="#6b4a2a" stroke-width="10"/><line x1="585" y1="420" x2="585" y2="540" stroke="#6b4a2a" stroke-width="8"/>
+<rect x="400" y="500" width="100" height="160" rx="10" fill="#6b4a2a"/><circle cx="480" cy="585" r="7" fill="#ffd27a"/>
+<circle cx="110" cy="610" r="60" fill="#fff"/><circle cx="800" cy="620" r="48" fill="#fff"/></svg>`};
+const diagram=(p,step)=>{const f=(p*2)%1;const dash=(c)=>`stroke-dasharray="18 22" stroke-dashoffset="${-f*80}"`;
+return `<svg viewBox="0 0 940 900" width="960" height="920">
+<rect x="270" y="60" width="400" height="640" rx="40" fill="#fff"/><rect x="300" y="90" width="340" height="580" rx="26" fill="#eef3fa"/>
+<rect x="350" y="150" width="240" height="190" rx="18" fill="#ffd9a6"/>
+${[0,1,2,3,4].map(i=>`<path d="M370 ${175+i*34} h200" stroke="#c46d00" stroke-width="12" stroke-linecap="round"/>`).join('')}
+<text x="470" y="370" text-anchor="middle" font-size="26" fill="#05173d">Intercambiador</text>
+<path d="M430 520 q40 -${70+20*Math.sin(p*20)} 80 0 z" fill="#ff9400"/><path d="M450 520 q20 -${40+12*Math.sin(p*25)} 40 0 z" fill="#ffd27a"/>
+<rect x="400" y="520" width="140" height="24" rx="8" fill="#5a6684"/>
+<text x="470" y="585" text-anchor="middle" font-size="26" fill="#05173d">Quemador</text>
+<path d="M470 900 V560" stroke="#ffd000" stroke-width="16" ${dash()}/><text x="500" y="860" font-size="30" fill="#ffd000">Gas</text>
+<path d="M120 820 H330 V420 H350" stroke="#4da3ff" stroke-width="16" fill="none" ${dash()}/><text x="60" y="800" font-size="30" fill="#4da3ff">Agua fría</text>
+<path d="M590 250 H760 V150 H880" stroke="#ff5a4f" stroke-width="16" fill="none" ${dash()}/>
+<path d="M760 250 V420 H880" stroke="#ff5a4f" stroke-width="16" fill="none" ${dash()}/>
+<text x="700" y="120" font-size="30" fill="#ff8f86">Calefacción</text><text x="700" y="470" font-size="30" fill="#ff8f86">Agua caliente</text>
+<path d="M470 140 V20" stroke="#cfe0f5" stroke-width="16" ${dash()} opacity="${step>1?1:.35}"/>
+${step>1?`<path d="M520 30 C640 30 640 230 595 300" stroke="#25d366" stroke-width="14" fill="none" ${dash()}/><text x="40" y="60" font-size="30" fill="#25d366">Recupera el calor</text><text x="40" y="96" font-size="30" fill="#25d366">del vapor de los humos</text>`:`<text x="500" y="40" font-size="30" fill="#cfe0f5">Humos</text>`}
+</svg>`};
+const R={
+ hook:(d)=>`<div class="up hook">${d.lines.map((l,i)=>`<span data-k="${i}" class="${(d.accent||[]).includes(i)?'o':''}">${l}</span>`).join('<br>')}</div>${d.sub?`<p class="sub" data-k="9">${d.sub}</p>`:''}`,
+ text:(d)=>`<h2 class="up t" data-k="0">${d.title}</h2>${d.sub?`<p class="sub" data-k="1">${d.sub}</p>`:''}`,
+ boilers:(d)=>`${d.title?`<h2 class="up t" data-k="0" style="font-size:84px">${d.title}</h2>`:''}<div class="cards">${d.imgs.map((im,i)=>`<div class="card" data-k="${i+1}" style="width:${i==1?360:290}px;height:${i==1?560:470}px"><img src="a/${im}"></div>`).join('')}</div>${d.sub?`<p class="sub" data-k="9">${d.sub}</p>`:''}`,
+ price:(d)=>`${d.title?`<h2 class="up t" data-k="0" style="font-size:80px">${d.title}</h2>`:''}<div data-k="1"><p class="pre">${d.pre||'Desde'}</p><div class="price" id="pv">${money(d.value)}</div></div>${d.pills?`<div class="pills" data-k="2">${d.pills.map(x=>`<span class="pill"><i>✓</i>${x}</span>`).join('')}</div>`:''}${d.sub?`<p class="sub" data-k="3">${d.sub}</p>`:''}`,
+ list:(d)=>`<h2 class="up t" data-k="0" style="font-size:80px">${d.title}</h2><div class="list">${d.items.map((x,i)=>`<div class="li ${d.ok?'ok':''}" data-k="${i+1}"><i>${d.ok?'✓':'!'}</i>${x}</div>`).join('')}</div>`,
+ diagram:(d)=>`<h2 class="up t" data-k="0" style="font-size:72px">${d.title}</h2><div data-k="1" class="dg"></div>`,
+ home:(d)=>`<div data-k="1" class="hm"></div><h2 class="up t" data-k="0" style="font-size:84px">${d.title}</h2>`,
+ stat:(d)=>`<div class="stat" data-k="0">${d.big}</div><h2 class="up t" data-k="1" style="font-size:76px">${d.title}</h2>${d.sub?`<p class="sub" data-k="2">${d.sub}</p>`:''}`,
+ versus:(d)=>`${d.title?`<h2 class="up t" data-k="0" style="font-size:76px">${d.title}</h2>`:''}<div class="vs"><div class="vc" data-k="1"><div class="lab">${d.left}</div><div class="pr">${money(d.value)}</div></div><div class="eq" data-k="2">=</div><div class="vc" data-k="3"><div class="lab or">${d.right}</div><div class="pr">${money(d.value)}</div></div></div>${d.sub?`<p class="sub" data-k="4">${d.sub}</p>`:''}`,
+ badge:(d)=>`<div class="up badge" data-k="0">${d.title}</div>${d.sub?`<p class="sub" data-k="1">${d.sub}</p>`:''}`,
+ models:(d)=>`<h2 class="up t" data-k="0" style="font-size:76px">${d.title}</h2><div class="rows">${d.items.map((m,i)=>`<div class="row" data-k="${i+1}"><img src="a/${m.img}"><div class="nm"><small>${m.brand}</small>${m.name}</div><div class="pr">${money(m.price)}</div></div>`).join('')}</div>`,
+ cta:(d)=>`<div data-k="0" class="ppl">${B.photo?`<img src="a/${B.photo}">`:''}${B.label?`<span>${B.label}</span>`:''}</div><h2 class="up t" data-k="1" style="font-size:100px">${d.title}</h2>${d.sub?`<p class="sub" data-k="1">${d.sub}</p>`:''}<div class="wa" data-k="2">${WA}${d.button||'Escríbenos por WhatsApp'}</div>${B.url?`<p class="url" data-k="3">${B.url}</p>`:''}`,
+};
+window.setup=(spot)=>{S=[];let t=0;for(const s of spot.scenes){S.push({...s,start:t});t+=s.dur};window.TOTAL=t;B=spot.brand||{};$('#fine').innerHTML=spot.fine||'';if(spot.chip)$('#chip').textContent=spot.chip;cur=-1};
+window.seek=(t)=>{
+ fl.forEach((e,i)=>{const f=flakes[i];const y=(f.y+t*f.v)%1960-20;e.style.cssText=`left:${f.x+Math.sin(t+f.w)*14}px;top:${y}px;width:${f.r*2}px;height:${f.r*2}px;opacity:${f.o}`});
+ let k=S.findIndex(s=>t>=s.start&&t<s.start+s.dur);if(k<0)k=S.length-1;const s=S[k];const lt=t-s.start;
+ if(k!==cur){cur=k;$('#sc').innerHTML=`<div class="s">${R[s.type](s)}</div>`}
+ const out=k<S.length-1?clamp((lt-(s.dur-.25))/.25):0;
+ $$('[data-k]',$('#sc')).forEach(el=>{const i=+el.dataset.k;const p=prog(lt,.08+i*(s.stagger||.16),.42);el.style.opacity=p*(1-out);el.style.transform=`translateY(${(1-p)*70-out*40}px) scale(${.94+.06*p})`});
+ if(s.type==='price'){const p=prog(lt,.25,1.1);const v=s.from?s.from+(s.value-s.from)*p:s.value*p;$('#pv').innerHTML=money(Math.max(0,v))}
+ if(s.type==='home')$('.hm').innerHTML=house(lt/s.dur);
+ if(s.type==='diagram')$('.dg').innerHTML=diagram(lt/s.dur,s.step||1);
+ if(s.type==='cta'){const w=$('.wa');if(w&&lt>1)w.style.transform+=` scale(${1+.035*Math.max(0,Math.sin((lt-1)*5))})`}
+ if(s.type==='versus'){$$('.vc .pr').forEach(e=>{})}
+};
+}
+</script></body></html>

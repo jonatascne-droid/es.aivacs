@@ -1,0 +1,58 @@
+{
+ "_brand": {
+  "photo": "equipo.webp",
+  "label": "Nombre · Marca",
+  "url": "marca.es"
+ },
+ "_fine": "Letra pequeña obligatoria: precios con IVA, condiciones…",
+ "ejemplo": {
+  "tema": "Tema 1",
+  "titulo": "Para un segundo",
+  "scenes": [
+   {
+    "type": "hook",
+    "lines": [
+     "Para",
+     "un segundo"
+    ],
+    "accent": [
+     1
+    ],
+    "say": "Para un segundo."
+   },
+   {
+    "type": "text",
+    "title": "¿Tu equipo <span class='o'>aguanta</span> otro invierno?",
+    "say": "¿Tu equipo aguanta otro invierno?"
+   },
+   {
+    "type": "price",
+    "value": 999.0,
+    "pills": [
+     "IVA incluido"
+    ],
+    "say": "Desde novecientos noventa y nueve euros, IVA incluido."
+   },
+   {
+    "type": "list",
+    "title": "Señales de aviso",
+    "items": [
+     {
+      "t": "Hace ruidos"
+     },
+     {
+      "t": "Funciona bien",
+      "ok": true
+     }
+    ],
+    "say": "Si hace ruidos, es momento de cambiar."
+   },
+   {
+    "type": "cta",
+    "title": "Pídelo hoy",
+    "sub": "Te asesoramos sin compromiso",
+    "say": "Escríbenos por WhatsApp."
+   }
+  ]
+ }
+}
