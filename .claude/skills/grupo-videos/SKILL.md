@@ -21,6 +21,7 @@ description: Grupo "skills de vídeos" da AIVACS - reúne motion, edição, narr
 | Vídeo longo (YouTube) a partir de gravação | `edit-video` | `short-form-edit/references/editing-playbook.md` |
 | Showreel ou vídeo de marca de 10 a 30 s com música | `motion-showreel` | `hyperframes-registry` |
 | Recriar um vídeo de referência | `reverse-any-video` | `watch` para entender o vídeo antes |
+| Copiar o estilo de edição de um vídeo de referência (cartão de estilo + exemplo) | `copy-video-style` | `motion-library` para inventar movimentos originais |
 | Episódio num estilo pronto (explicativo, finanças, 3D...) | `style-sampling` | `hyperframes` |
 | Trazer algo do Figma ou portar Remotion/Lottie | `figma`, `remotion-to-hyperframes` | |
 | Apresentação para mostrar ao vivo | `slideshow` | |
