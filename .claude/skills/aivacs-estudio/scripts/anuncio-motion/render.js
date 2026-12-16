@@ -4,6 +4,9 @@ const fs = require('fs');
 (async () => {
   const [dir, id, mode = 'full'] = process.argv.slice(2);
   const sp = JSON.parse(fs.readFileSync(dir + '/timing.json'))[id];
+  // Iconos Lucide (aivacs-estudio) incrustados como SVG en las escenas que los piden
+  const ICD = process.env.ICONS || '/home/user/es.aivacs/.claude/skills/aivacs-estudio/scripts/icons';
+  for (const s of sp.scenes) if (s.icons) s.svgs = s.icons.map((n) => fs.readFileSync(`${ICD}/lucide-${n}.svg`, 'utf8').replace(/<!--.*?-->/s, ''));
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.log('ERR', e.message));

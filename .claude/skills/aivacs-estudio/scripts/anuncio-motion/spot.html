@@ -35,6 +35,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .li{display:flex;align-items:center;gap:28px;background:rgb(255 255 255/.08);border:2px solid rgb(255 255 255/.16);border-radius:30px;padding:34px 36px;text-align:left;font-size:54px;font-weight:750}
 .li i{flex:none;display:grid;place-items:center;width:80px;height:80px;border-radius:50%;font-style:normal;font-size:40px;background:var(--or);color:var(--navy);font-weight:900}
 .li.ok i{background:var(--ok);color:#fff}
+.li i svg{width:46px;height:46px;stroke-width:2.4}
+#shake{position:absolute;inset:0}
 .vs{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;width:100%}
 .vc{background:#fff;color:var(--navy);border-radius:34px;padding:40px 20px;box-shadow:0 30px 60px rgb(0 0 0/.35)}
 .vc .lab{font-size:44px;font-weight:850;letter-spacing:.02em}
@@ -57,15 +59,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .ppl{position:relative;display:flex;flex-direction:column;align-items:center}.ppl img{height:500px;display:block;-webkit-mask-image:linear-gradient(#000 80%,transparent)}.ppl span{margin-top:-30px;background:var(--navy);border:2px solid rgb(255 255 255/.25);padding:10px 26px;border-radius:999px;font-weight:850;font-size:30px;position:relative}
 svg text{font-family:'Roboto Flex',sans-serif;font-weight:800}
 </style></head>
-<body><div id="stage"><div id="snow"></div>
+<body><div id="stage"><div id="shake"><div id="snow"></div>
 <div id="top"><img src="a/logo-blanco.svg" alt=""><span class="chip" id="chip">❄ Campaña de invierno</span></div>
-<div id="sc"></div><div id="fine"></div></div>
+<div id="sc"></div><div id="fine"></div></div></div>
 <script>
 {
 const $=(q,el=document)=>el.querySelector(q), $$=(q,el=document)=>[...el.querySelectorAll(q)];
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=(x)=>1-Math.pow(1-clamp(x),3);
 const prog=(t,a,d)=>ease((t-a)/d);
+// Muelle con rebote (overshoot y asentado) para los golpes principales
+const back=(x)=>{x=clamp(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.3 8.3 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.2-1.4-2-1-1 .8c-1-.4-2.1-1.5-2.5-2.5l.8-1-1-2z" fill="currentColor" stroke-width="1"/></svg>';
 const money=(n)=>{const [e,d]=n.toFixed(2).split('.');return `${(+e).toLocaleString('de-DE')}<small>,${d} €</small>`};
 let S=[],B={},cur=-1,flakes=[];
@@ -109,7 +113,7 @@ const R={
  text:(d)=>`<h2 class="up t" data-k="0">${d.title}</h2>${d.sub?`<p class="sub" data-k="1">${d.sub}</p>`:''}`,
  boilers:(d)=>`${d.title?`<h2 class="up t" data-k="0" style="font-size:84px">${d.title}</h2>`:''}<div class="cards">${d.imgs.map((im,i)=>`<div class="card" data-k="${i+1}" style="width:${i==1?360:290}px;height:${i==1?560:470}px"><img src="a/${im}"></div>`).join('')}</div>${d.sub?`<p class="sub" data-k="9">${d.sub}</p>`:''}`,
  price:(d)=>`${d.title?`<h2 class="up t" data-k="0" style="font-size:80px">${d.title}</h2>`:''}<div data-k="1"><p class="pre">${d.pre||'Desde'}</p><div class="price" id="pv">${money(d.value)}</div></div>${d.pills?`<div class="pills" data-k="2">${d.pills.map(x=>`<span class="pill"><i>✓</i>${x}</span>`).join('')}</div>`:''}${d.sub?`<p class="sub" data-k="3">${d.sub}</p>`:''}`,
- list:(d)=>`<h2 class="up t" data-k="0" style="font-size:80px">${d.title}</h2><div class="list">${d.items.map((x,i)=>`<div class="li ${d.ok?'ok':''}" data-k="${i+1}"><i>${d.ok?'✓':'!'}</i>${x}</div>`).join('')}</div>`,
+ list:(d)=>`<h2 class="up t" data-k="0" style="font-size:80px">${d.title}</h2><div class="list">${d.items.map((x,i)=>`<div class="li ${d.ok?'ok':''}" data-k="${i+1}"><i>${d.svgs?d.svgs[i]:(d.ok?'✓':'!')}</i>${x}</div>`).join('')}</div>`,
  diagram:(d)=>`<h2 class="up t" data-k="0" style="font-size:72px">${d.title}</h2><div data-k="1" class="dg"></div>`,
  home:(d)=>`<div data-k="1" class="hm"></div><h2 class="up t" data-k="0" style="font-size:84px">${d.title}</h2>`,
  stat:(d)=>`<div class="stat" data-k="0">${d.big}</div><h2 class="up t" data-k="1" style="font-size:76px">${d.title}</h2>${d.sub?`<p class="sub" data-k="2">${d.sub}</p>`:''}`,
@@ -124,8 +128,20 @@ window.seek=(t)=>{
  let k=S.findIndex(s=>t>=s.start&&t<s.start+s.dur);if(k<0)k=S.length-1;const s=S[k];const lt=t-s.start;
  if(k!==cur){cur=k;$('#sc').innerHTML=`<div class="s">${R[s.type](s)}</div>`}
  const out=k<S.length-1?clamp((lt-(s.dur-.25))/.25):0;
- $$('[data-k]',$('#sc')).forEach(el=>{const i=+el.dataset.k;const p=prog(lt,.08+i*(s.stagger||.16),.42);el.style.opacity=p*(1-out);el.style.transform=`translateY(${(1-p)*70-out*40}px) scale(${.94+.06*p})`});
- if(s.type==='price'){const p=prog(lt,.25,1.1);const v=s.from?s.from+(s.value-s.from)*p:s.value*p;$('#pv').innerHTML=money(Math.max(0,v))}
+ const hero=(el,a,d,from)=>{const x=(lt-a)/d;const b=back(x);el.style.opacity=(x<=0?(a<=0.001?1:0):1)*(1-out);el.style.transform=`scale(${from+(1-from)*b}) rotate(${(s.type==='badge'?-7+5*b:0)}deg) translateY(${-out*40}px)`};
+ $$('[data-k]',$('#sc')).forEach(el=>{const i=+el.dataset.k;
+  // Gancho: la primera línea ya está en pantalla en el fotograma 0 y entra con golpe; las demás caen en su tiempo
+  if(s.type==='hook'&&i<9){hero(el,i*.34,.34,1.45);return}
+  if(s.type==='badge'&&i===0){hero(el,.12,.3,1.7);return}
+  if(s.type==='versus'&&i===2){hero(el,.68,.3,2.2);return}
+  if(s.type==='cta'&&i===2){hero(el,.5,.32,.4);return}
+  const st=s.type==='versus'?.3:(s.stagger||.16);
+  const p=prog(lt,.08+i*st,.42);el.style.opacity=p*(1-out);el.style.transform=`translateY(${(1-p)*70-out*40}px) scale(${.94+.06*p})`});
+ // Golpe de cámara: pequeño temblor que se apaga en 0,25 s tras cada golpe
+ const hits=s.type==='hook'?s.lines.map((_,i)=>i*.34+.3):s.type==='badge'?[.42]:s.type==='versus'?[.96]:[];
+ let sh=0;hits.forEach(h=>{const x=lt-h;if(x>=0&&x<.25)sh=Math.max(sh,(1-x/.25)*(s.type==='hook'?14:9))});
+ $('#shake').style.transform=sh?`translate(${Math.sin(t*95)*sh}px,${Math.cos(t*77)*sh*.7}px)`:'';
+ if(s.type==='price'){const p=prog(lt,.25,1.1);const v=s.from?s.from+(s.value-s.from)*p:s.value*p;$('#pv').innerHTML=money(Math.max(0,v));const x=lt-1.35;$('#pv').style.transform=x>0&&x<.35?`scale(${1+.09*Math.sin(Math.PI*x/.35)})`:''}
  if(s.type==='home')$('.hm').innerHTML=house(lt/s.dur);
  if(s.type==='diagram')$('.dg').innerHTML=diagram(lt/s.dur,s.step||1);
  if(s.type==='cta'){const w=$('.wa');if(w&&lt>1)w.style.transform+=` scale(${1+.035*Math.max(0,Math.sin((lt-1)*5))})`}
