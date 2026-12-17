@@ -36,7 +36,7 @@ Rode o `/watch` com a pergunta abaixo (acrescente a pergunta do usuário, se hou
 python3 "${SKILL_DIR}/../watch/scripts/watch.py" "<link>" --question "Descreva este vídeo do Instagram em ordem cronológica: o assunto, o que é dito (falas principais quase literais, com tempo), o que é mostrado em cada cena, todo texto que aparece na tela, a música ou áudio, o gancho dos primeiros 3 segundos e a chamada para ação. Responda em português."
 ```
 
-Siga as regras da skill `/watch`: com o motor **gemini**, repasse a resposta citando os tempos e deixando claro que foi o Gemini que assistiu; com o motor **local**, abra todos os quadros listados e combine com a transcrição. Nas sessões na nuvem o hook de início já configura o `/watch`; se `setup.py --json` indicar `first_run`, siga o assistente da própria skill `/watch`.
+Siga as regras da skill `/watch`: com o motor **gemini**, repasse a resposta citando os tempos e deixando claro que foi o Gemini que assistiu; com o motor **local**, comece pela folha de quadros, abra quadros soltos só para ler um detalhe e combine com a transcrição. Nas sessões na nuvem o hook de início já configura o `/watch`; se `setup.py --json` indicar `first_run`, siga o assistente da própria skill `/watch`.
 
 Se o `/watch` falhar, entregue a análise só com os dados do passo 1 e diga o que faltou.
 

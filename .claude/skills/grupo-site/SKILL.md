@@ -1,6 +1,6 @@
 ---
 name: grupo-site
-description: Grupo "skills de site" da AIVACS - o site aivacs.es e sites de clientes - código, SEO, buscas com IA, dados estruturados, conversão e apps. Use quando o Jhony disser "use as skills de site", "grupo site", "grupo SEO", ou pedir mudança no site, página nova, auditoria de SEO, Google, velocidade, conversão ou um app/site para cliente.
+description: Grupo "skills de site" da AIVACS - o site es.aivacs.online e sites de clientes - código, SEO, buscas com IA, dados estruturados, conversão e apps. Use quando o Jhony disser "use as skills de site", "grupo site", "grupo SEO", ou pedir mudança no site, página nova, auditoria de SEO, Google, velocidade, conversão ou um app/site para cliente.
 ---
 
 # Grupo: Site e SEO
@@ -9,7 +9,7 @@ description: Grupo "skills de site" da AIVACS - o site aivacs.es e sites de clie
 
 | Pedido | Skill principal | Apoio |
 |---|---|---|
-| Página nova ou ajuste no aivacs.es | este repositório (HTML, `styles/`, `scripts/`) | `frontend-design`, `impeccable`, `modern-web-guidance` |
+| Página nova ou ajuste no es.aivacs.online | este repositório (HTML, `styles/`, `scripts/`) | `frontend-design`, `impeccable`, `modern-web-guidance` |
 | Auditoria de SEO técnico e on-page | `seo-audit` | `marketing:seo-audit` |
 | Aparecer em respostas de IA (ChatGPT, Gemini) | `ai-seo` | `llms.txt` do repositório |
 | Dados estruturados (schema.org) | `schema` | |

@@ -425,8 +425,9 @@ def main() -> int:
                 print(f"- `{sheet}`")
             print()
         print(
-            "**Read each frame path below with the Read tool to view the image.** "
-            "Frames are in chronological order; `t=MM:SS` is the absolute timestamp in the source video."
+            ("Single frames (open only the ones you need):" if sheets else
+             "**Read each frame path below with the Read tool to view the image.**")
+            + " Frames are in chronological order; `t=MM:SS` is the absolute timestamp in the source video."
         )
         print()
         for frame in frames:

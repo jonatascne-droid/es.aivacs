@@ -147,3 +147,16 @@ O hook `.claude/hooks/session-start.sh` instala `ffmpeg` e `yt-dlp` e configura 
 - **Segredo `INSTAGRAM_COOKIES_B64`** (opcional, quando o Instagram pedir login): `cookies.txt` de uma conta secundária, em base64.
 
 Nunca cole chaves ou cookies no chat.
+
+## Auditoria de 16/12/2026
+
+Rodamos a auditoria oficial da Anthropic (`/claude-api prompt-audit`) no `CLAUDE.md` e nas skills. Ajustes que ficaram:
+
+- O site é **es.aivacs.online** (o `canonical` do `index.html` e o deploy); o `CLAUDE.md`, o `grupo-site`, a identidade e o `clone-website` foram corrigidos.
+- O Google Ads vem do `.mcp.json` deste repositório, não dos conectores da conta.
+- `watch` e `insta` (ajuste local sobre o original): com o motor local, começar pela folha de quadros e abrir quadros soltos só para detalhes.
+- `canvas-design` (ajuste local sobre o original da Anthropic): sem os avisos em maiúsculas e sem a fala inventada do usuário ("It isn't perfect enough"); ficou a conferência concreta antes de exportar.
+- `seo-local`: as frentes da auditoria rápida rodam na conversa principal, sem um subagente por frente.
+- `handoff` e `review-animations` só rodam quando o Jhony digita o comando; os grupos agora dizem isso.
+
+Ao atualizar uma dessas skills a partir do original, refaça os ajustes locais.
