@@ -24,6 +24,16 @@
     "product-management@synced": false,
     "cowork-plugin-management@synced": false,
     "auth0@synced": false,
-    "postiz@synced": false
+    "postiz@synced": false,
+    "modern-web-guidance@googlechrome": true,
+    "modern-web-guidance@synced": false
+  },
+  "extraKnownMarketplaces": {
+    "googlechrome": {
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance"
+      }
+    }
   }
 }

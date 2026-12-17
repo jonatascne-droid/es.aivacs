@@ -5,12 +5,12 @@
 - Use `gemini-2.5-flash-preview-tts` com a voz Charon: pronuncia "AIVACS" certo. O modelo 3.x soletrou "A-I-V-A-C-S"; escrever "Aibacs" virou "iBox". O Jhony corrigiu os dois casos.
 - Um pedido com o roteiro inteiro soa mais natural do que uma fala por pedido, e gasta menos da cota (uns 10 pedidos por dia por modelo; em 429 o script espera e tenta de novo).
 - A chave do Gemini é injetada pelo proxy do ambiente (cabeçalho `x-goog-api-key`); o script manda `dummy` de propósito.
-- `tts_align.py` com caminho relativo dava «no whisper words»: a transcrição roda com `cwd` no projeto e não achava o áudio. Corrigido (o script usa o caminho absoluto). A primeira transcrição da sessão baixa o modelo `small` (~490 MB).
+- A primeira transcrição da sessão baixa o modelo `small` do Whisper (~490 MB).
 - O corte entre falas usa as pausas guiadas pela transcrição; dois-pontos dentro da frase criam pausas falsas, por isso não basta pegar as N maiores pausas.
 
 ## HyperFrames
 
-- O id da cena (div que hospeda a composição) **não pode** ser igual ao id de um elemento de dentro: o seletor pega os dois e as transformações acontecem duas vezes (o R2 ficou com 18 s de tela vazia por isso).
+- O id da cena (div que hospeda a composição) **não pode** ser igual ao id de um elemento de dentro: o seletor pega os dois e as transformações acontecem duas vezes.
 - Posição inicial sempre com `tl.set(..., 0)`, nunca `transform` no CSS (aviso `gsap_css_transform_conflict`).
 - Calcule tudo em Python antes de escrever o JS; expressão Python dentro do JS quebra (`opacity: 1 if ...`).
 - Dois tweens na mesma propriedade ao mesmo tempo geram aviso; encurte um ou comece o outro depois.

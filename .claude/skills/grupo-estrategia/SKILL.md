@@ -20,12 +20,13 @@ description: "Grupo 'skills de estratégia' da AIVACS: plano de marketing, posic
 | Lançamento | `launch` | `public-relations`, `events` |
 | E-mail e sequências | `emails` | `marketing:email-sequence`, `sms` |
 | Prospecção e cold e-mail | `prospecting`, `cold-email` | `sales-enablement` |
+| Presença e prospecção B2B no LinkedIn | `linkedin` | `prospecting` |
 | Indicação, parcerias, comunidade | `referrals`, `co-marketing`, `community-marketing` | |
 | Retenção e cancelamento | `churn-prevention`, `onboarding` | `paywalls` |
 | Processo comercial e CRM | `revops` | |
 | Iscas digitais | `lead-magnets` | `free-tools` |
 | Decisão difícil ou ideia para testar | `llm-council` ("coloca isso no conselho") | `marketing-council` |
-| Continuar o trabalho em outra sessão | `handoff` | |
+| Continuar o trabalho em outra sessão | `/handoff` (o Jhony digita; o Claude não chama essa skill sozinho) | |
 
 ## Regras da casa
 

@@ -13,7 +13,7 @@ description: Grupo "skills de design" da AIVACS - identidade visual, peças grá
 | Imagem gerada ou editada com IA | `image` | `aivacs-estudio/scripts/gem_imagem.py` |
 | Interface ou landing com cara profissional | `frontend-design`, `ui-ux-pro-max` | `impeccable` (polir, tipografia, layout) |
 | Revisar a qualidade de um design | `design:design-critique`, `impeccable` (`/impeccable critique`, `audit`) | `design:accessibility-review` |
-| Animação de interface (site, app) | `animate` | `emil-design-eng`, `improve-animations`, `review-animations`, `find-animation-opportunities` |
+| Animação de interface (site, app) | `animate` | `emil-design-eng`, `improve-animations`, `/review-animations` (o Jhony digita), `find-animation-opportunities` |
 | App web com cara de app nativo no celular | `mobile-native` | |
 | Testar a interface com dados extremos | `break-ui` | |
 | Sistema de design, entrega para desenvolvimento | `design:design-system`, `design:design-handoff` | |

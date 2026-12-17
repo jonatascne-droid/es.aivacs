@@ -78,7 +78,7 @@ Tema escrito grande, marca AIVACS e um gráfico do próprio vídeo, com o conte�
 
 ## 8. Página de revisão
 
-Comprima para a página: `ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k out.mp4` (cada arquivo do Artifact até 15 MB). Vídeo com a capa como pôster, roteiro, legenda e «Aprovado / Mudar algo».
+Comprima para a página: `ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k out.mp4` (o Artifact aceita até 23 MB por arquivo; limite conferido em 12/2026). Vídeo com a capa como pôster, roteiro, legenda e «Aprovado / Mudar algo».
 
 ## 9. Agendar no Metricool
 

@@ -58,6 +58,7 @@ if grupo in ('videos', 'tudo'):
         'kit das skills de animação (/graph, /map-route...)', 'bash .claude/kit/setup.sh')
     opt(os.path.exists(os.path.expanduser('~/.cache/voz-clonada/venv/bin/python')), 'voz-clonada (narração com voz clonada, sem cota)',
         'bash .claude/skills/voz-clonada/scripts/instalar.sh')
+    opt(shutil.which('hypit') is not None, 'hypit (clonar estrutura de vídeo viral)', 'npm install -g @hypit/hypit@0.3.8')
     opt(shutil.which('earshot') is not None, 'earshot (ouvir e conferir o áudio)',
         'veja a linha de instalação em .claude/skills/earshot/SKILL.md')
 if grupo in ('videos', 'instagram', 'tudo'):

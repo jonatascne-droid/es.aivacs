@@ -11,7 +11,7 @@ Recreate the supplied pages in the current app. Match the source before adding a
 
 - **Só sites que o cliente tem direito de copiar** (o site dele, ou com autorização por escrito). Nunca para imitar marca de terceiros.
 - **Pergunte o destino antes de começar**, porque muda o passo 3:
-  - **HTML estático** (como o aivacs.es): uma pasta com `index.html`, `styles/`, `scripts/` e `assets/` por página. Sem build; confira servindo com `python3 -m http.server`.
+  - **HTML estático** (como o es.aivacs.online): uma pasta com `index.html`, `styles/`, `scripts/` e `assets/` por página. Sem build; confira servindo com `python3 -m http.server`.
   - **Next.js**: clone o template original (`git clone https://github.com/JCodesMore/ai-website-cloner-template`, Node 24+) numa pasta nova, fora deste repositório, e siga as convenções dele (`src/components/sites/<site>/`, `public/sites/<site>/`).
   - **Lovable**: faça o clone em HTML estático ou Next.js primeiro e depois mande para o Lovable por mensagem, com os prints como referência.
 - **Navegador:** o Chromium da sessão já vem com o Playwright (`require('playwright')`). Os dois scripts em `scripts/` cobrem o trabalho repetitivo:

@@ -30,6 +30,7 @@ description: Grupo "skills de vídeos" da AIVACS - reúne motion, edição, narr
 | Assistir a um vídeo de referência (Instagram, YouTube, TikTok) | `watch`, `insta` | |
 | Animação curta para apoiar um Reel: gráfico de número, rota no mapa, peça desmontada, linhas minimalistas | `graph`, `map-route`, `breakdown`, `minimalistic-graphics`, `dan-koe` | renderizam em segundos a 2 min; textos em espanhol por padrão |
 | Explicativo animado sem gravação ("e se…?", bonecos de palito, 3D cartoon, espaço, voxel, low-poly) | `zach-d-films`, `stick-figure`, `kurzgesagt`, `minecraft`, `low-poly` | voz em espanhol: narração do `aivacs-estudio` + `.claude/kit/palavras_es.py` |
+| Clonar a estrutura de um vídeo que bombou e gerar várias versões (criativos de anúncio) | `hypit` | `copy-video-style`, `reverse-any-video` |
 | Narração com voz clonada (Jhony ou cliente) ou quando a cota da voz do Google acabar | `voz-clonada` (Chatterbox, grátis, na sessão) | depois `aivacs-estudio/scripts/tts_align.py <projeto> --reuse` |
 | Efeitos sonoros | `sfx-kit` (320 efeitos CC0, com ponto de sincronia) | `sfx-kit/scripts/openverse.py` para sons reais; `earshot` para escolher e conferir |
 | Conferir o áudio do vídeo antes de entregar (sincronia, volume, mixagem) | `earshot` (`earshot critique video.mp4`) | |

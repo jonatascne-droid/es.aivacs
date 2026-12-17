@@ -1,6 +1,6 @@
 # AIVACS
 
-Repositório do site aivacs.es e da caixa de ferramentas do Claude para a agência (em `.claude/`). Fale com o Jhony em português; tudo o que vai para o público é em espanhol da Espanha.
+Repositório do site es.aivacs.online e da caixa de ferramentas do Claude para a agência (em `.claude/`). Fale com o Jhony em português; tudo o que vai para o público é em espanhol da Espanha.
 
 ## Grupos de skills
 
@@ -13,7 +13,7 @@ Quando o Jhony pedir para usar um grupo ("use as skills de vídeos", "grupo ADS"
 | ADS | `grupo-ads` | Meta Ads e Google Ads: plano, públicos, palavras-chave, criativos, relatórios |
 | Documentos | `grupo-documentos` | PDF, Word, PowerPoint, Excel, Google Docs, propostas, relatórios |
 | Design | `grupo-design` | Peças, identidade, interfaces, revisão visual, animação de interface |
-| Site e SEO | `grupo-site` | aivacs.es e sites de clientes, SEO, buscas com IA, conversão |
+| Site e SEO | `grupo-site` | es.aivacs.online e sites de clientes, SEO, buscas com IA, conversão |
 | Estratégia | `grupo-estrategia` | Plano de marketing, oferta, preço, funil, e-mail, prospecção, decisões |
 
 O kit próprio da agência (Reels, capas, carrosséis, fotos recortadas, identidade e lições) é a skill `aivacs-estudio`. As fotos do Jhony ficam no repositório privado `jonatascne-droid/Mi-auto-trading`, pasta `aivacs/fotos/` (este repositório é público). A lista completa das skills e de onde cada uma veio está em `.claude/skills/README.md`.
@@ -22,7 +22,7 @@ O kit próprio da agência (Reels, capas, carrosséis, fotos recortadas, identid
 
 - Tudo o que for reutilizável (script, modelo, lição, ajuste de skill) vai para `.claude/skills/` neste repositório e entra no `main` por PR. O scratchpad e `~/.claude` somem quando a sessão acaba.
 - Antes de um trabalho de vídeo ou imagem, rode `python3 .claude/skills/aivacs-estudio/scripts/verificar.py <grupo>`.
-- Conectores (Metricool, Meta Ads, Google Ads, Claude Docs) vêm da conta: se as ferramentas não aparecerem, avise o Jhony para reconectar em claude.ai → Configurações → Conectores.
+- Conectores (Metricool, Meta Ads, Claude Docs) vêm da conta: se as ferramentas não aparecerem, avise o Jhony para reconectar em claude.ai → Configurações → Conectores. O Google Ads é deste repositório (`.mcp.json` com as variáveis `GOOGLE_ADS_*` do ambiente); `verificar.py ads` mostra o que falta.
 - Skill ou repositório de terceiros: leia antes, copie para `.claude/skills/` com a origem e o commit no README; não rode código externo direto do clone.
 
 ## Economia de tokens

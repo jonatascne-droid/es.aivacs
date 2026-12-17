@@ -24,6 +24,7 @@ description: "Grupo 'skills de Instagram e Facebook' da AIVACS: analisar Reels e
 | Calendário, pilares, ideias da semana | `content-strategy`, `social` | `marketing-ideas`, `marketing:content-creation` |
 | O que está bombando no nicho do cliente e ideias de vídeo | `radar-de-nicho` | `insta` para reels de referência |
 | Roteiro de Reel: gancho, estrutura e voz da pessoa | `roteiro` | `legenda` |
+| LinkedIn: posts, carrosséis, comentários, DMs, perfil | `linkedin` | `roteiro` (voz), `aivacs-estudio` (visual do carrossel) |
 | Fotos do Jhony recortadas com contorno branco | repositório privado `Mi-auto-trading`, pasta `aivacs/fotos/` | `aivacs-estudio/scripts/fotos/` para recortes novos |
 | Influenciadores e parcerias | `influencer-marketing`, `co-marketing` | |
 | Comunidade e engajamento | `community-marketing` | |

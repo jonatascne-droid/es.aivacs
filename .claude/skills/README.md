@@ -2,7 +2,7 @@
 
 Carregadas automaticamente pelo Claude Code em toda sessão aberta neste repositório (o que está no `main`). As de terceiros foram revisadas antes de entrar; para atualizar uma, substitua a pasta pela versão nova do repositório de origem (revise antes).
 
-**Descrições curtas:** a lista de skills (nome + descrição) vai no contexto de toda sessão e, se passar do limite, as últimas aparecem sem descrição. Em 25/11/2026 as descrições de 79 skills foram reescritas para até ~380 caracteres (de ~60 mil para ~31 mil no total), mantendo as frases que acionam cada uma; o corpo das skills não mudou. Ao atualizar uma skill de terceiros, encurte a descrição de novo. Os plugins da conta que repetem ou não usamos (`marketing-skills`, que duplica as 50 de marketing daqui, `engineering`, `product-management`, `cowork-plugin-management`, `auth0`, `postiz`) estão desligados só neste repositório em `.claude/settings.json` (`enabledPlugins`); para religar um, troque `false` por `true`.
+**Descrições curtas:** a lista de skills (nome + descrição) vai no contexto de toda sessão e, se passar do limite, as últimas aparecem sem descrição. Em 25/11/2026 as descrições de 79 skills foram reescritas para até ~380 caracteres (de ~60 mil para ~31 mil no total), mantendo as frases que acionam cada uma; o corpo das skills não mudou. Ao atualizar uma skill de terceiros, encurte a descrição de novo. Os plugins da conta que repetem ou não usamos (`marketing-skills`, que duplica as 50 de marketing daqui, `engineering`, `product-management`, `cowork-plugin-management`, `auth0`, `postiz`) estão desligados só neste repositório em `.claude/settings.json` (`enabledPlugins`); para religar um, troque `false` por `true`. O `modern-web-guidance` vem direto do marketplace oficial do Chrome (`GoogleChrome/modern-web-guidance`, declarado em `extraKnownMarketplaces`), porque a cópia que vinha pela conta ficou para trás (0.0.194 contra 1.0.5 em 16/12/2026, aviso da sessão Confortia); a cópia da conta está desligada.
 
 ## Grupos
 
@@ -46,6 +46,12 @@ Este repositório também tem as skills de marketing que já estavam aqui (`copy
 | `seo-local` | criada para nós, com 11 skills de [garrettjsmith/localseoskills](https://github.com/garrettjsmith/localseoskills) @ c3b7a25 (MIT) como `references/` | Por que o negócio não aparece no mapa e no resumo de IA do Google: auditoria em 8 frentes (ficha, avaliações, páginas de serviço, perguntas, schema, citações, concorrentes, busca com IA) e adaptação para a Espanha (diretórios espanhóis, regras de avaliações). Ficaram de fora as skills que dependem de ferramentas pagas (LocalSEOData, Local Falcon, BrightLocal, DataForSEO, Semrush...). |
 | `untangle-codebase` · `prune-tests` | [caldoai/skills](https://github.com/caldoai/skills) @ d5b68da (MIT) | Só quando chamadas: refatoração completa de um código bagunçado (lista os acoplamentos escondidos, registra as decisões e arruma) e limpeza de testes que não protegem nada. `prune-tests` ganhou `disable-model-invocation` aqui. |
 
+## LinkedIn
+
+| Skill | Origem | Como usar |
+|---|---|---|
+| `linkedin` | as 11 skills de [avi691/linkedin-agent-skill](https://github.com/avi691/linkedin-agent-skill) @ e4ec4fb (MIT), juntas numa só (`li-post`, `li-carousel`, `li-repurpose`, `li-plan`, `li-comment`, `li-reply`, `li-dm`, `li-inbox`, `li-profile`, `li-audit`, `li-human`) | Posts, carrosséis, comentários, DMs, plano, auditoria de perfil e limpeza de texto com cara de IA. Não posta sozinho (automatizar o LinkedIn bloqueia a conta). Ajustes: voz, log e plano nos repositórios privados em vez de `~/.claude`, espanhol da Espanha e CTA do WhatsApp. |
+
 ## Decisões e opinião sincera
 
 | Skill | Origem | Como usar |
@@ -67,6 +73,7 @@ Este repositório também tem as skills de marketing que já estavam aqui (`copy
 | `motion-library` | [ronkenx9/motion-library-skill](https://github.com/ronkenx9/motion-library-skill) @ 20056ff (MIT, v3.0) | Biblioteca de 69 filmes de marca decompostos por movimento: estudar uma referência de motion e inventar movimentos e storyboards originais. Scripts locais (ffmpeg, numpy); o `onboard.sh` só sugere instalar ferramentas, não instala. Blender é opcional e não está na nuvem. |
 | `short-form-edit` · `cut-silences` · `cut-mistakes` · `edit-video` · `motion-showreel` · `gsap` | [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) @ 10511e5 (MIT; os materiais da marca AIS do repositório não vieram) | Editar gravações: Reel/Short com gancho e payoff, tirar pausas e erros (com revisão antes de cortar), vídeo longo, showreel de marca no ritmo da música e referência de GSAP. A transcrição usa `aivacs-estudio/scripts/transcribe.py` (Whisper local, sem chave) no lugar do ElevenLabs. `kie.mjs` e `sfx.mjs` do showreel só funcionam com chaves pagas da Kie.ai e ElevenLabs. |
 | `graph` · `map-route` · `breakdown` · `minimalistic-graphics` · `dan-koe` · `kurzgesagt` · `low-poly` · `minecraft` · `stick-figure` · `zach-d-films` · `zach-3d-films` | [artemnovitckii/claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) @ 86f7010 (MIT) | Animações para Reels sem gravação, em HyperFrames + GSAP + three.js: gráfico que se desenha, rota em mapa 3D, aparelho desmontado, linhas minimalistas, explicativos com bonecos de palito ou 3D cartoon. O kit compartilhado está em `.claude/kit/` (`bash .claude/kit/setup.sh`). Ajustes locais: usa o Playwright da sessão e o HyperFrames atual (o 0.8.34 fixado não instala mais), números e cartões em espanhol (`graph` e `map-route`), e `kit/palavras_es.py` para marcar as palavras de uma narração em espanhol (o original só entende inglês). Testados aqui: `graph` (45 s) e `map-route` (1 min 50 s). `stick-figure` só foi testada pelo autor, em inglês. |
+| `hypit` | [hypit-ai/hypit](https://github.com/hypit-ai/hypit) @ 11ddf34 (Apache 2.0 modificada: uso livre na agência, inclusive para clientes; não pode ser revendido como serviço) | Recria a estrutura de um vídeo viral (legendas, cortes, imagens de apoio, efeitos) num projeto editável e gera variações em lote, bom para criativos de anúncio. Executável `npm install -g @hypit/hypit@0.3.8`; render com o Chrome da sessão (`chromePath`). Modelos de geração pagos só com o ok do Jhony. Render completo ainda não testado na nuvem. |
 | `voz-clonada` | criada para nós, com o [resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox) @ ab55923 (MIT) | Narração em espanhol com voz clonada de 10 a 20 s de áudio, no processador da sessão (sem chave, sem cota, nada no computador do Jhony; ~3 min para um Reel de 35 s). `instalar.sh` cria o ambiente em `~/.cache/voz-clonada`; `narrar.py --projeto` gera o `full.wav` que o `tts_align.py --reuse` corta por fala. Amostras de voz só no repositório privado (`aivacs/vozes/`); voz de cliente só com autorização por escrito. |
 | `sfx-kit` | [wyzowl/sfx-kit](https://github.com/wyzowl/sfx-kit) @ 92780e7 (CC0) | 320 efeitos sonoros com ponto de sincronia e volume sob narração. Só o catálogo fica aqui; `scripts/sfx.py` baixa os .wav usados. `scripts/openverse.py` (nosso) busca sons reais de licença aberta no Openverse. |
 | `earshot` | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) @ 4ac3d2a (MIT) | Dá ouvidos ao Claude: descreve um som, escolhe entre candidatos, acha o melhor trecho e critica a mixagem de um vídeo (`earshot critique`). Instalação de uma linha, fixada no commit, em `earshot/SKILL.md` (~1 min + 1,1 GB de modelos, só CPU). O comando `llm` (manda áudio para o Gemini) não é usado. |
@@ -115,6 +122,22 @@ Este repositório também tem as skills de marketing que já estavam aqui (`copy
 - [debpalash/VoiceStudio](https://github.com/debpalash/voicestudio) (AGPL): aplicativo completo de clonagem e dublagem; licença com obrigações se oferecido como serviço.
 - F5-TTS, XTTS e Fish Speech: os pesos dos modelos não permitem uso comercial.
 
+### Lote de 15/12/2026
+
+- Trazidos: `hypit` e `linkedin` (acima).
+- Já tínhamos: Modern Web Guidance (plugin `modern-web-guidance`), as dicas de CLAUDE.md enxuto e modo automático, LongCat Avatar (lote de 25/11).
+- [antiwork/gumroad](https://github.com/antiwork/gumroad) (MIT): loja de infoprodutos inteira para hospedar; pesada de manter.
+- Muse (Meta) + Claude via Google Drive: publicação e DMs já cobertos por Metricool e Insta-Automation; rever quando estiver oficial na Espanha.
+- [microsoft/FreeHand](https://github.com/microsoft/FreeHand), [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm), [iamajmeena/neonclipping](https://github.com/iamajmeena/neonclipping): não precisamos (agente próprio, LLM local, cortes que o `short-form-edit` já faz).
+
+### Projeto futuro: 3D, renders e vídeos para construtoras e imobiliárias
+
+Ideia do Jhony (15/12/2026): um software que transforma fotos, vídeos ou projetos dos programas dos arquitetos em modelos 3D animados, renders e vídeos, para vender a construtoras e imobiliárias. Material já visto para começar:
+- **Lupa MCP** (`https://mcp.lupa.art/mcp`, pago por créditos): render fotorrealista e vídeo a partir do print de um modelo 3D, dentro do Claude.
+- **Do lote de 15/12:** [facebookresearch/map-anything](https://github.com/facebookresearch/map-anything) (fotos/vídeo → cena 3D), [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp) (Claude controlando o Blender), Hunyuan3D (foto → modelo 3D; a licença da Tencent costuma excluir a União Europeia, confirmar), UniRig (esqueleto para animar), [Poly Haven](https://polyhaven.com) (texturas e iluminação CC0) e [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) (modelagem 3D leve para agentes, GPL-3.0).
+- **Para o vídeo final:** as skills de animação 3D (`map-route`, `breakdown`) e o LongCat Avatar (apresentador falante; precisa de GPU).
+- Precisa de placa de vídeo (alugada ou em nuvem) para a maior parte; começar por um protótipo com o Lupa e o Blender MCP.
+
 ## Configuração (sessões na nuvem)
 
 O hook `.claude/hooks/session-start.sh` instala `ffmpeg` e `yt-dlp` e configura o `/watch` em cada sessão. Nas configurações do ambiente:
@@ -124,3 +147,16 @@ O hook `.claude/hooks/session-start.sh` instala `ffmpeg` e `yt-dlp` e configura 
 - **Segredo `INSTAGRAM_COOKIES_B64`** (opcional, quando o Instagram pedir login): `cookies.txt` de uma conta secundária, em base64.
 
 Nunca cole chaves ou cookies no chat.
+
+## Auditoria de 16/12/2026
+
+Rodamos a auditoria oficial da Anthropic (`/claude-api prompt-audit`) no `CLAUDE.md` e nas skills. Ajustes que ficaram:
+
+- O site é **es.aivacs.online** (o `canonical` do `index.html` e o deploy); o `CLAUDE.md`, o `grupo-site`, a identidade e o `clone-website` foram corrigidos.
+- O Google Ads vem do `.mcp.json` deste repositório, não dos conectores da conta.
+- `watch` e `insta` (ajuste local sobre o original): com o motor local, começar pela folha de quadros e abrir quadros soltos só para detalhes.
+- `canvas-design` (ajuste local sobre o original da Anthropic): sem os avisos em maiúsculas e sem a fala inventada do usuário ("It isn't perfect enough"); ficou a conferência concreta antes de exportar.
+- `seo-local`: as frentes da auditoria rápida rodam na conversa principal, sem um subagente por frente.
+- `handoff` e `review-animations` só rodam quando o Jhony digita o comando; os grupos agora dizem isso.
+
+Ao atualizar uma dessas skills a partir do original, refaça os ajustes locais.

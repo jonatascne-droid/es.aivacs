@@ -24,7 +24,7 @@ Roteiro da casa para SEO local. As referências em `references/` vêm de [garret
 
 ## Auditoria rápida em paralelo
 
-Para "por que o meu cliente não aparece", rode as frentes abaixo em paralelo (um subagente por frente quando o cliente tiver site e ficha) e junte tudo num plano priorizado. Cada frente responde: o que está faltando, a prova (print, URL, trecho) e a correção.
+Para "por que o meu cliente não aparece", passe pelas frentes abaixo e junte tudo num plano priorizado. Cada frente é uma consulta curta: faça na conversa principal. Subagente só se o Jhony pedir ou se uma frente virar um trabalho grande e separado (por exemplo, auditar dezenas de páginas do site). Cada frente responde: o que está faltando, a prova (print, URL, trecho) e a correção.
 
 1. **Ficha do Google:** categoria principal e secundárias, serviços, horário, fotos recentes, perguntas e respostas, publicações.
 2. **Avaliações:** quantidade, nota, ritmo dos últimos 90 dias, respostas do dono, palavras de serviço e cidade nas avaliações.
