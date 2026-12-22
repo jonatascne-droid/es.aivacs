@@ -16,6 +16,8 @@ Quando o Jhony pedir para usar um grupo ("use as skills de vídeos", "grupo ADS"
 | Site e SEO | `grupo-site` | es.aivacs.online e sites de clientes, SEO, buscas com IA, conversão |
 | Estratégia | `grupo-estrategia` | Plano de marketing, oferta, preço, funil, e-mail, prospecção, decisões |
 
+Para cliente novo, ou para saber «o que vem agora» num cliente, use a skill `processo-cliente`: as fases da entrada à rotina mensal, com a ficha e o pedido inicial em `modelos/`.
+
 O kit próprio da agência (Reels, capas, carrosséis, fotos recortadas, identidade e lições) é a skill `aivacs-estudio`. As fotos do Jhony ficam no repositório privado `jonatascne-droid/Mi-auto-trading`, pasta `aivacs/fotos/` (este repositório é público). A lista completa das skills e de onde cada uma veio está em `.claude/skills/README.md`.
 
 ## Para funcionar igual em toda sessão

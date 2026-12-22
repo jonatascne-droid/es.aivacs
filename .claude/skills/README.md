@@ -26,6 +26,7 @@ Diga "use as skills do grupo X" e o Claude carrega o roteiro do grupo: o que usa
 |---|---|---|
 | `roteiro` | criada para nós (ideia das skills "hooks", "roteiro" e "voz" de @guilhermemorais.ia, que só saem por DM) | Ganchos que seguram o scroll, auditoria Gancho → Problema → Solução → Prova → CTA e perfil de voz da pessoa. A voz da AIVACS está em `roteiro/vozes/aivacs.md` (rascunho para completar com textos do Jhony); a voz de cliente fica no repositório privado, em `aivacs/vozes/`. |
 | `radar-de-nicho` | criada para nós (ideia do "Viral Brand Analyst" de @gabrieltomaz.ia, que só sai por DM) | Acha os vídeos do YouTube e do TikTok que passaram muito da média do próprio canal (`scripts/radar.py`, yt-dlp, sem chave), assiste os campeões e devolve padrões e ideias de vídeo. Instagram só reel a reel, com `insta`. |
+| `processo-cliente` | criada para nós | Processo de cada cliente em 8 fases (entrada, pesquisa, estratégia, base, conteúdo, anúncios, relatórios, revisão), com as lições do primeiro ciclo completo e os modelos de ficha, pedido inicial e pasta. |
 | `aivacs-estudio` | criada para nós | Reels em motion com narração em espanhol (Gemini TTS), montagem em HyperFrames, revisão automática com os critérios do motionmaxxing, capas, carrosséis, fotos recortadas com contorno branco, identidade e lições. Os quatro Reels de terça e quinta e as capas estão em `examples/`. |
 
 
