@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Modelo da skill efeitos-video: Spotlight (0-2,2 s), Orbit (2-4,2 s) e Todo (4-6 s) sobre uma pessoa falando.
+     assets/fala.mp4 = gravação (1080x1920, -g 30); assets/recorte.webm = npx hyperframes remove-background.
+     Troque os tempos pelos da fala (scripts/tempos.py), os textos, as cores e data-duration. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: Inter, sans-serif; }
+      .full { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #fala { z-index: 1; }
+      #recorte { z-index: 3; }
+      /* Spotlight: escurece o fundo; o recorte por cima fica aceso */
+      #spot { z-index: 2; }
+      #spot .escuro { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 38%, rgba(255,170,90,.22) 0%, rgba(10,6,4,.86) 70%); opacity: 0; }
+      /* Orbit */
+      #orbita { position: absolute; inset: 0; }
+      .mini { position: absolute; left: 0; top: 0; width: 208px; height: 128px; border-radius: 20px; color: #fff; font-size: 36px; font-weight: 800; display: flex; align-items: flex-end; padding: 12px 16px; box-shadow: 0 12px 36px rgba(0,0,0,.45); opacity: 0; }
+      /* Todo */
+      #todo { z-index: 4; }
+      .card { position: absolute; left: 112px; top: 300px; width: 460px; padding: 32px 36px; border-radius: 36px; background: rgba(15,16,22,.62); backdrop-filter: blur(36px); border: 2px solid rgba(255,255,255,.18); color: #fff; opacity: 0; }
+      .card h3 { font-size: 30px; font-weight: 700; letter-spacing: .02em; margin-bottom: 20px; opacity: .8; }
+      .item { display: flex; align-items: center; gap: 20px; font-size: 34px; font-weight: 700; margin: 16px 0; }
+      .caixa { width: 44px; height: 44px; border-radius: 12px; border: 4px solid rgba(255,255,255,.6); position: relative; }
+      .caixa i { position: absolute; inset: -4px; border-radius: 12px; background: #5AE3A5; transform: scale(0); }
+      .caixa svg { position: absolute; inset: -4px; width: 44px; height: 44px; } .caixa path { fill: none; stroke: #0b1a12; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+      .item span { opacity: .55; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+      <video id="fala" class="clip full" src="assets/fala.mp4" data-has-audio="true" data-start="0" data-duration="6" data-track-index="0"></video>
+
+      <div id="spot" class="clip full" data-start="0" data-duration="2.2" data-track-index="1"><div class="escuro"></div></div>
+
+      <div id="orbita" class="clip full" data-start="2" data-duration="2.2" data-track-index="2">
+        <div class="mini" style="background:#F26B5B">Reels</div>
+        <div class="mini" style="background:#1B2A4A">Ads</div>
+        <div class="mini" style="background:#F5A623;color:#1B2A4A">SEO</div>
+        <div class="mini" style="background:#2D493B">Web</div>
+        <div class="mini" style="background:#6B587C">Marca</div>
+      </div>
+
+      <video id="recorte" class="clip full" src="assets/recorte.webm" muted data-start="0" data-duration="6" data-track-index="3" data-layout-allow-occlusion></video>
+
+      <div id="todo" class="clip full" data-start="4" data-duration="2" data-track-index="4">
+        <div class="card">
+          <h3>HOY</h3>
+          <div class="item"><div class="caixa"><i></i><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></div><span>Guion</span></div>
+          <div class="item"><div class="caixa"><i></i><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></div><span>Edición</span></div>
+          <div class="item"><div class="caixa"><i></i><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></div><span>Publicar</span></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Spotlight 0-2.2 s
+      tl.to("#spot .escuro", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.1)
+        .to("#spot .escuro", { opacity: 0, duration: 0.35, ease: "power2.in" }, 1.8);
+
+      // Orbit 2-4.2 s: posição e z-index são função do tempo (onUpdate de um proxy)
+      const minis = gsap.utils.toArray("#orbita .mini");
+      const cx = 540, cy = 510, rx = 380, ry = 120, giro = { a: 0 };
+      function orbitar() {
+        minis.forEach((el, i) => {
+          const ang = giro.a + (i * Math.PI * 2) / minis.length;
+          const frente = Math.sin(ang) > 0;
+          const esc = 0.86 + 0.14 * Math.sin(ang);
+          el.style.zIndex = frente ? 5 : 2; // atrás do recorte (3) ou na frente
+          el.style.transform = `translate(${cx + rx * Math.cos(ang) - 104}px, ${cy + ry * Math.sin(ang) - 64}px) scale(${esc})`;
+        });
+      }
+      orbitar();
+      tl.to(giro, { a: Math.PI * 2 * 0.9, duration: 2.2, ease: "none", onUpdate: orbitar }, 2)
+        .fromTo(minis, { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.06, ease: "power2.out" }, 2.05)
+        .to(minis, { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.85);
+
+      // Todo 4-6 s: o cartão entra e cada item ticka (no Reel real: no tempo da palavra)
+      tl.fromTo("#todo .card", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 4.05);
+      [4.5, 5.0, 5.5].forEach((t, i) => {
+        const it = `#todo .item:nth-of-type(${i + 1})`;
+        tl.to(`${it} .caixa i`, { scale: 1, duration: 0.22, ease: "back.out(2.2)" }, t)
+          .to(`${it} .caixa path`, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, t + 0.08)
+          .to(`${it} span`, { opacity: 1, duration: 0.2 }, t);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
