@@ -39,4 +39,4 @@ A biblioteca de 200 modelos do autor é paga e não foi comprada.
 - **Moda, beleza, restaurante:** efeitos 8 e 9, e os hacks 1, 7 e 8.
 - **AIVACS e tecnologia:** efeito 10 e um só entre 1, 4 e 7.
 
-Antes de propor, escolha o estilo com `estilo-por-nicho`, implemente com `frontend-design` ou `impeccable` e revise a animação com `animate` e `emil-design-eng`.
+Antes de propor, escolha o estilo com `estilo-por-nicho`, implemente com `frontend-design` ou `impeccable` (os efeitos em 3D com a skill `threejs`) e revise a animação com `animate` e `emil-design-eng`.

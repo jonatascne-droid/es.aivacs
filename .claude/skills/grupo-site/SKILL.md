@@ -11,7 +11,7 @@ description: Grupo "skills de site" da AIVACS - o site es.aivacs.online e sites 
 |---|---|---|
 | Página nova ou ajuste no es.aivacs.online | este repositório (HTML, `styles/`, `scripts/`) | `frontend-design`, `impeccable`, `modern-web-guidance` |
 | Estilo, cores e fontes para o site de um cliente | `estilo-por-nicho` | `ui-ux-pro-max` |
-| Efeito de site (scroll, 3D, cursor, página de vendas) | `references/efeitos-web.md` deste grupo | `animate`, `emil-design-eng` |
+| Efeito de site (scroll, 3D, cursor, página de vendas) | `references/efeitos-web.md` deste grupo | `animate`, `emil-design-eng`, `threejs` (efeitos em 3D) |
 | SEO completo do site de um cliente, passo a passo com as 10 ferramentas grátis (varredura de erros, velocidade, perguntas, Search Console) | `seo-cliente` | `seo-audit`, `schema`, `seo-local` |
 | Auditoria de SEO técnico e on-page | `seo-audit` | `marketing:seo-audit` |
 | Aparecer em respostas de IA (ChatGPT, Gemini) | `ai-seo` | `llms.txt` do repositório |
