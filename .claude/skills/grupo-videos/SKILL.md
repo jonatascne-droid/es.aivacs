@@ -17,6 +17,8 @@ description: Grupo "skills de vídeos" da AIVACS - reúne motion, edição, narr
 |---|---|---|
 | Reel em motion da AIVACS (sem gravação, com narração) | `aivacs-estudio` (`references/reels.md`) | `hyperframes`, `hyperframes-registry`, `gsap`, `media-use` |
 | Reel/Short a partir de uma gravação do Jhony ou de cliente | `short-form-edit` | `cut-silences` → `cut-mistakes`, depois `hyperframes` |
+| Efeitos sobre a pessoa falando (vidro, órbita, spotlight, checklist, timeline, match cut, toggles) e revisão "sem cara de IA" | `efeitos-video` | `short-form-edit`, `sfx-kit` |
+| Conserto rápido de um vídeo ou áudio: horizontal → vertical seguindo o rosto, tirar ruído, acertar o volume, cortar, juntar, GIF, miniatura | `ffmpeg-skill` | `earshot` para conferir o som |
 | Só tirar pausas ou erros de uma gravação | `cut-silences`, `cut-mistakes` | `aivacs-estudio/scripts/transcribe.py` (transcrição sem chave) |
 | Vídeo longo (YouTube) a partir de gravação | `edit-video` | `short-form-edit/references/editing-playbook.md` |
 | Showreel ou vídeo de marca de 10 a 30 s com música | `motion-showreel` | `hyperframes-registry` |

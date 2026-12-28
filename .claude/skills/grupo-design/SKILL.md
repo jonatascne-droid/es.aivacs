@@ -11,6 +11,7 @@ description: Grupo "skills de design" da AIVACS - identidade visual, peças grá
 |---|---|---|
 | Peça estática (post, pôster, banner) na identidade AIVACS | `aivacs-estudio` (`scripts/lib.py`, `style.css`) | `canvas-design` |
 | Imagem gerada ou editada com IA | `image` | `aivacs-estudio/scripts/gem_imagem.py` |
+| Que estilo, cores e fontes usar para o nicho do cliente (boutique, padaria, clínica...) | `estilo-por-nicho` | `ui-ux-pro-max`, `canvas-design` |
 | Interface ou landing com cara profissional | `frontend-design`, `ui-ux-pro-max` | `impeccable` (polir, tipografia, layout) |
 | Revisar a qualidade de um design | `design:design-critique`, `impeccable` (`/impeccable critique`, `audit`) | `design:accessibility-review` |
 | Animação de interface (site, app) | `animate` | `emil-design-eng`, `improve-animations`, `/review-animations` (o Jhony digita), `find-animation-opportunities` |

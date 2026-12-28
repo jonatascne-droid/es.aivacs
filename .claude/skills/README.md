@@ -10,12 +10,12 @@ Diga "use as skills do grupo X" e o Claude carrega o roteiro do grupo: o que usa
 
 | Grupo | Skill | Reúne |
 |---|---|---|
-| Vídeos | `grupo-videos` | `aivacs-estudio`, `voz-clonada`, `hyperframes` e família, `media-use`, `gsap`, `short-form-edit`, `cut-silences`, `cut-mistakes`, `edit-video`, `motion-showreel`, `copy-video-style`, `motion-library`, `reverse-any-video`, `style-sampling`, `watch`, `legenda`, `video`, as 11 de animação (`graph`, `map-route`...), `sfx-kit`, `earshot`, `roteiro`, `radar-de-nicho` |
+| Vídeos | `grupo-videos` | `aivacs-estudio`, `voz-clonada`, `efeitos-video`, `ffmpeg-skill`, `hyperframes` e família, `media-use`, `gsap`, `short-form-edit`, `cut-silences`, `cut-mistakes`, `edit-video`, `motion-showreel`, `copy-video-style`, `motion-library`, `reverse-any-video`, `style-sampling`, `watch`, `legenda`, `video`, as 11 de animação (`graph`, `map-route`...), `sfx-kit`, `earshot`, `roteiro`, `radar-de-nicho` |
 | Instagram e Facebook | `grupo-instagram` | `insta`, `watch`, `perfil`, `carrossel`, `legenda`, `comentarios`, `content-strategy`, `social`, `radar-de-nicho`, `roteiro`, conector Metricool |
 | ADS | `grupo-ads` | `ads`, `ad-creative`, `ab-testing`, `analytics`, `attribution`, `cro`, `offers`, conectores Meta Ads e Google Ads (com o roteiro "Espiar concorrentes" na Biblioteca de Anúncios) |
 | Documentos | `grupo-documentos` | `anthropic-skills:pdf`, `docx`, `pptx`, `xlsx`, `google-workspace`, Claude Docs, `canvas-design` |
-| Design | `grupo-design` | `frontend-design`, `ui-ux-pro-max`, `impeccable`, `animate` e família, `image`, plugin `design` |
-| Site e SEO | `grupo-site` | `seo-audit`, `ai-seo`, `seo-local`, `schema`, `site-architecture`, `cro`, `analytics`, `clone-website`, `untangle-codebase`, conectores Lovable e Supabase |
+| Design | `grupo-design` | `frontend-design`, `ui-ux-pro-max`, `estilo-por-nicho`, `impeccable`, `animate` e família, `image`, plugin `design` |
+| Site e SEO | `grupo-site` | `seo-cliente`, `threejs`, `seo-audit`, `ai-seo`, `seo-local`, `schema`, `site-architecture`, `cro`, `analytics`, `clone-website`, `untangle-codebase`, conectores Lovable e Supabase |
 | Estratégia | `grupo-estrategia` | `marketing-plan`, `product-marketing`, `offers`, `pricing`, `emails`, `prospecting`, `llm-council`, `radar-de-nicho` e as demais de marketing e vendas |
 
 `python3 .claude/skills/aivacs-estudio/scripts/verificar.py <grupo>` confere o que a sessão tem (ffmpeg, Chromium, Gemini, HeyGen, Google Ads...) e diz como corrigir o que faltar.
@@ -35,6 +35,7 @@ Este repositório também tem as skills de marketing que já estavam aqui (`copy
 
 | Skill | Origem | Como usar |
 |---|---|---|
+| `estilo-por-nicho` | criada para nós (Reels de @sergeimonkey, @tuwebconalegria e @leroysamuel_, 27/12/2026) sobre os dados da `ui-ux-pro-max` | Nicho do cliente → 2 ou 3 opções de estilo, paleta 60-30-10 com hex e fontes, com o que evitar; `scripts/contraste.py` confere o contraste (WCAG) |
 | `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) @ cf3d2fa (Apache 2.0) | `/impeccable [comando] [alvo]`: 23 comandos de design (`polish`, `typeset`, `layout`, `bolder`, `quieter`, `audit`, `critique`…). O hook de detecção automática dele **não** vem ativado (`/impeccable hooks on` liga). |
 | `animate` · `improve-animations` · `review-animations` · `emil-design-eng` · `find-animation-opportunities` · `mobile-native` · `break-ui` | [emilkowalski/skills](https://github.com/emilkowalski/skills) @ e8a175d (MIT) | Animações com movimento e tempo certos, auditoria de animações, polimento de UI, app web com cara de nativo no celular e teste de UI com dados extremos. `review-animations` só roda quando chamada. |
 
@@ -42,6 +43,8 @@ Este repositório também tem as skills de marketing que já estavam aqui (`copy
 
 | Skill | Origem | Como usar |
 |---|---|---|
+| `threejs` | os 18 guias de [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) @ 9dd1234 (MIT) como `references/` | Three.js atual (r188) para sites com 3D, vídeo 3D em código e o projeto de imobiliárias; uma skill só com um roteador, para não pesar a lista |
+| `seo-cliente` | criada para nós (Reel de @tiagohenriqueon, 27/12/2026: 10 ferramentas grátis de SEO) | Passo a passo de SEO do cliente. `scripts/varrer.py` faz o papel do Screaming Frog, `scripts/perguntas.py` o do Answer the Public (autocompletar do Google) e `scripts/velocidade.js` o do PageSpeed (Lighthouse local; Playwright quando o servidor recusa) |
 | `clone-website` | [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) @ 5426e0e (MIT) | `/clone-website <url>`: mapeia, inspeciona no desktop e no celular, reconstrói e compara até bater. Ajuste local: escolher o destino (HTML estático, Next.js com o template original ou Lovable) e dois scripts nossos, `capturar.js` (prints da página inteira + inventário de fontes, imagens e seções) e `comparar.py` (original e clone lado a lado). Só para sites que o cliente tem direito de copiar. |
 | `seo-local` | criada para nós, com 11 skills de [garrettjsmith/localseoskills](https://github.com/garrettjsmith/localseoskills) @ c3b7a25 (MIT) como `references/` | Por que o negócio não aparece no mapa e no resumo de IA do Google: auditoria em 8 frentes (ficha, avaliações, páginas de serviço, perguntas, schema, citações, concorrentes, busca com IA) e adaptação para a Espanha (diretórios espanhóis, regras de avaliações). Ficaram de fora as skills que dependem de ferramentas pagas (LocalSEOData, Local Falcon, BrightLocal, DataForSEO, Semrush...). |
 | `untangle-codebase` · `prune-tests` | [caldoai/skills](https://github.com/caldoai/skills) @ d5b68da (MIT) | Só quando chamadas: refatoração completa de um código bagunçado (lista os acoplamentos escondidos, registra as decisões e arruma) e limpeza de testes que não protegem nada. `prune-tests` ganhou `disable-model-invocation` aqui. |
@@ -68,6 +71,8 @@ Este repositório também tem as skills de marketing que já estavam aqui (`copy
 
 | Skill | Origem | Como usar |
 |---|---|---|
+| `ffmpeg-skill` | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) @ 460e629 (MIT), programa fixado em `ffmpeg-skill@5.5.2` | Consertos rápidos em um comando que confere o próprio resultado: vertical seguindo o rosto, ruído, volume, cortes, legenda, GIF, miniatura. Ajustes locais: descrição mais curta e versão fixa |
+| `efeitos-video` | criada para nós (Reels de @guivilas.ia e @victorbianchini.ia, 27/12/2026; a skill original só sai por DM) | Glass Widgets, Orbit, Spotlight, Todo, Timeline, Match Cut e toggles sobre a pessoa falando, com o recorte do `remove-background`; `modelos/tres-efeitos.html` testado e `scripts/tempos.py` para cravar na palavra |
 | `hyperframes` · `hyperframes-cli` · `hyperframes-registry` · `media-use` · `slideshow` · `reverse-any-video` · `style-sampling` · `remotion-to-hyperframes` · `figma` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) @ 0f6ed7d (Apache 2.0) | `hyperframes` é a porta de entrada para qualquer vídeo (lançamento, explicativo, vertical, música, 3D, legendas): as antigas `hyperframes-core/-animation/-audio/-creative/-keyframes/-studio`, `general-video`, `faceless-explainer`, `motion-graphics`, `product-launch-video`, `embedded-captions` e `talking-head-recut` viraram referências dentro dela. Novas: recriar um vídeo de referência, episódio num estilo pronto, portar Remotion/Lottie e trazer Figma. A telemetria fica desligada em `.claude/settings.json`. |
 | `copy-video-style` | [jasonc00person/claude-copy-style](https://github.com/jasonc00person/claude-copy-style) @ 82e9a04 (MIT) | «Copia esse estilo»: estuda o vídeo de referência, escreve o cartão de estilo (`style-card.md`) e faz um exemplo original de até 20 s em HyperFrames. Do Instagram, o download costuma ser bloqueado: peça o arquivo ao Jhony. `kit/style.mjs` roda só ffmpeg, yt-dlp e npx. |
 | `motion-library` | [ronkenx9/motion-library-skill](https://github.com/ronkenx9/motion-library-skill) @ 20056ff (MIT, v3.0) | Biblioteca de 69 filmes de marca decompostos por movimento: estudar uma referência de motion e inventar movimentos e storyboards originais. Scripts locais (ffmpeg, numpy); o `onboard.sh` só sugere instalar ferramentas, não instala. Blender é opcional e não está na nuvem. |
@@ -129,6 +134,22 @@ Este repositório também tem as skills de marketing que já estavam aqui (`copy
 - [antiwork/gumroad](https://github.com/antiwork/gumroad) (MIT): loja de infoprodutos inteira para hospedar; pesada de manter.
 - Muse (Meta) + Claude via Google Drive: publicação e DMs já cobertos por Metricool e Insta-Automation; rever quando estiver oficial na Espanha.
 - [microsoft/FreeHand](https://github.com/microsoft/FreeHand), [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm), [iamajmeena/neonclipping](https://github.com/iamajmeena/neonclipping): não precisamos (agente próprio, LLM local, cortes que o `short-form-edit` já faz).
+
+### Lote de 27/12/2026
+
+- Criadas: `seo-cliente`, `estilo-por-nicho` e `efeitos-video` (acima), mais `grupo-site/references/efeitos-web.md` (10 efeitos de site do @talescavalcanti.ia e 10 hacks de página de vendas do @omatheus.augusto).
+- O conector do Google Ads está em acesso *Explorer*: o Planejador de Palavras-chave devolve `DEVELOPER_TOKEN_NOT_APPROVED`. Para usar pelo Claude, pedir o acesso *Basic* (grátis) no Centro de API do Google Ads.
+- A CDN da Hostinger recusa o Lighthouse (403) no es.aivacs.online; o `velocidade.js` mede pelo Playwright nesse caso.
+- [Lupa](https://lupa.art/pricing): no plano grátis só sai imagem com marca d'água; vídeo a partir de US$ 18/mês (~5 vídeos de 5 s). Fica para o projeto 3D, com OK do Jhony.
+- [uberdesigner.ai](https://uberdesigner.ai/pricing): a conta grátis é só para uso pessoal; para clientes, US$ 29/mês ou US$ 249/ano. A licença proíbe revender os modelos.
+- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) (MIT): agente que clica na tela, só para Mac com chip Apple e sem assinatura; o Claude desktop já faz isso.
+- [public-apis/public-apis](https://github.com/public-apis/public-apis): lista de APIs grátis, guardada como referência para ideias.
+- Pagas x grátis (@moneytrendz.ai): só o n8n (instalado em servidor próprio) interessa; OpenCode, Cline, Obsidian e LanguageTool não acrescentam ao que já usamos.
+- Ficaram sem análise detalhada por serem carrosséis de imagem (o Instagram não deixa ler sem login): 15 ferramentas de animação (@guilhermemorais.ia), 12 repositórios de edição (@juanbertorello.ia), 15 repositórios de edição (@digitalpractico) e os prompts de motion (@o.bonatti). Com os prints, comparamos item por item.
+- A edição do vídeo do Obama (@vibha.in.progress) tem restrição de idade; com o arquivo, `copy-video-style` copia o estilo.
+- Carrossel de @juanbertorello.ia (12 repositórios, prints do Jhony): trazidos `ffmpeg-skill` e `threejs` (acima). yt-dlp, Whisper e HyperFrames já usamos. [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) (MIT): testado só em Mac com chip Apple; publicação pelo Zernio. [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) (MIT): longo → vários shorts com nota por trecho e GPU; o `short-form-edit` já tem o modo longo → short. [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) (MIT): repete o HyperFrames. [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) (MIT): comparar `motion-broll` e `sound-effects` com `efeitos-video` e `sfx-kit` quando precisar. mattypark/Motion-graphics-skill: sem licença. LPengYang/MotionClone: pesquisa, sem licença, GPU.
+- [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills): 180 repositórios de vídeo para agentes com nota de segurança e um ranking testado. Consultar antes de trazer uma skill de vídeo nova.
+- Carrossel da VDM Social ("15 repos" para o Antigravity): nomes genéricos sem dono; a lista real só sai por comentário. As funções já estão cobertas.
 
 ### Projeto futuro: 3D, renders e vídeos para construtoras e imobiliárias
 
